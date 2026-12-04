@@ -1,0 +1,1006 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Nepal Driving License Quiz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f4f4f1;
+        --surface: #ffffff;
+        --surface-2: #ececea;
+        --ink: #171a21;
+        --ink-2: #4c5261;
+        --ink-3: #7c8291;
+        --line: #dcdad2;
+        --crimson: #c8102e;
+        --crimson-dark: #a50d26;
+        --crimson-soft: #fbeaec;
+        --blue: #003893;
+        --blue-soft: #e7edf9;
+        --green: #177245;
+        --green-soft: #e3f2e8;
+        --amber: #9a6206;
+        --amber-soft: #faf0da;
+        --red: #b3261e;
+        --red-soft: #fae9e8;
+        --sign-tile: #ffffff;
+        --shadow: 0 1px 2px rgba(23,26,33,.06), 0 8px 24px -12px rgba(23,26,33,.18);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #101216;
+          --surface: #1a1d24;
+          --surface-2: #23262f;
+          --ink: #eceef2;
+          --ink-2: #b3b9c4;
+          --ink-3: #7f8694;
+          --line: #2e323d;
+          --crimson: #f0566e;
+          --crimson-dark: #f0566e;
+          --crimson-soft: #3a1d24;
+          --blue: #7ea6f0;
+          --blue-soft: #1d2742;
+          --green: #4cc084;
+          --green-soft: #173325;
+          --amber: #e0a83e;
+          --amber-soft: #382b12;
+          --red: #f0837c;
+          --red-soft: #3a201e;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Libre Franklin", -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      button { font: inherit; cursor: pointer; }
+      .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px 64px; }
+      [hidden] { display: none !important; }
+
+      /* ---------- top strip ---------- */
+      .topstrip {
+        border-bottom: 3px solid var(--crimson);
+        background: var(--surface);
+      }
+      .topstrip-inner {
+        max-width: 760px; margin: 0 auto; padding: 10px 16px;
+        display: flex; align-items: center; gap: 10px;
+        font-size: 12.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2);
+      }
+      .topstrip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); flex: none; }
+      .topstrip .right { margin-left: auto; color: var(--ink-3); font-weight: 500; text-transform: none; letter-spacing: 0; }
+
+      /* ---------- home ---------- */
+      .hero { padding: 30px 0 6px; }
+      .hero h1 {
+        font-size: clamp(30px, 7vw, 44px); line-height: 1.08; font-weight: 800;
+        letter-spacing: -0.02em; margin: 0 0 10px;
+      }
+      .hero h1 .accent { color: var(--crimson); }
+      .hero p { margin: 0; color: var(--ink-2); font-size: 16.5px; max-width: 56ch; }
+      .fact-row {
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 22px 0 6px;
+      }
+      .fact {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 12px 12px 10px; box-shadow: var(--shadow);
+      }
+      .fact b { display: block; font-size: 21px; font-weight: 800; letter-spacing: -0.01em; }
+      .fact span { font-size: 12px; color: var(--ink-2); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+      @media (max-width: 560px) { .fact-row { grid-template-columns: repeat(2, 1fr); } }
+
+      h2.section-title {
+        font-size: 13px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
+        color: var(--ink-3); margin: 30px 0 12px;
+      }
+
+      .mode-card {
+        display: flex; gap: 16px; align-items: flex-start; width: 100%; text-align: left;
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 18px; margin-bottom: 12px; box-shadow: var(--shadow); color: var(--ink);
+        transition: border-color .15s ease, transform .15s ease;
+      }
+      .mode-card:hover { border-color: var(--crimson); }
+      .mode-card:active { transform: scale(.995); }
+      .mode-icon {
+        flex: none; width: 46px; height: 46px; border-radius: 10px;
+        display: grid; place-items: center;
+      }
+      .mode-icon svg { width: 24px; height: 24px; }
+      .mode-icon.exam { background: var(--crimson-soft); color: var(--crimson); }
+      .mode-icon.practice { background: var(--blue-soft); color: var(--blue); }
+      .mode-icon.study { background: var(--green-soft); color: var(--green); }
+      .mode-card h3 { margin: 0 0 3px; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+      .mode-card p { margin: 0; color: var(--ink-2); font-size: 14.5px; }
+      .mode-card .go { margin-left: auto; flex: none; color: var(--ink-3); align-self: center; }
+      .mode-card .go svg { width: 20px; height: 20px; display: block; }
+
+      .weight-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+      .weight-table th, .weight-table td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: left; }
+      .weight-table th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); font-weight: 700; }
+      .weight-table td.num, .weight-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+      .weight-table tr:last-child td { border-bottom: none; font-weight: 700; }
+      .panel {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 6px 16px 10px; box-shadow: var(--shadow);
+      }
+      .booklet-note { color: var(--ink-2); font-size: 14px; margin: 14px 2px 0; }
+      .booklet-note b { color: var(--ink); }
+
+      /* ---------- category picker ---------- */
+      .cat-list { display: grid; gap: 10px; }
+      .cat-btn {
+        display: flex; align-items: center; gap: 14px; width: 100%; text-align: left;
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 14px 16px; color: var(--ink); box-shadow: var(--shadow);
+        transition: border-color .15s ease;
+      }
+      .cat-btn:hover { border-color: var(--blue); }
+      .cat-btn .cat-ic { flex: none; width: 40px; height: 40px; border-radius: 9px; background: var(--surface-2); display: grid; place-items: center; color: var(--ink-2); }
+      .cat-btn .cat-ic svg { width: 21px; height: 21px; }
+      .cat-btn h4 { margin: 0; font-size: 16px; font-weight: 700; }
+      .cat-btn p { margin: 0; font-size: 13px; color: var(--ink-2); }
+      .cat-btn .count { margin-left: auto; flex: none; font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600; color: var(--ink-2); background: var(--surface-2); border-radius: 999px; padding: 4px 10px; }
+      .cat-btn.all { border-color: var(--blue); }
+      .cat-btn.all .cat-ic { background: var(--blue-soft); color: var(--blue); }
+
+      /* ---------- quiz chrome ---------- */
+      .quiz-head { padding-top: 18px; }
+      .quiz-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .chip {
+        display: inline-flex; align-items: center; gap: 6px;
+        font-size: 12.5px; font-weight: 700; letter-spacing: .03em;
+        padding: 5px 10px; border-radius: 999px; background: var(--surface-2); color: var(--ink-2);
+      }
+      .chip.cat { background: var(--blue-soft); color: var(--blue); }
+      .chip.timer { font-family: "IBM Plex Mono", monospace; font-size: 14px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); margin-left: auto; }
+      .chip.timer.low { color: var(--red); border-color: var(--red); }
+      .chip.score { margin-left: auto; background: var(--surface); border: 1px solid var(--line); color: var(--ink); font-family: "IBM Plex Mono", monospace; font-size: 14px; }
+      .chip.timer + .chip.score { margin-left: 0; }
+      .progress-track { height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin: 14px 0 4px; }
+      .progress-fill { height: 100%; background: var(--crimson); border-radius: 999px; transition: width .3s ease; width: 0%; }
+      .progress-label { font-size: 13px; color: var(--ink-2); font-weight: 600; display: flex; justify-content: space-between; }
+
+      .q-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 22px; margin-top: 14px;
+      }
+      .q-num { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; font-weight: 600; color: var(--crimson); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 8px; }
+      .q-text { font-size: 19px; font-weight: 600; line-height: 1.45; letter-spacing: -0.005em; margin: 0 0 18px; }
+      .sign-wrap { display: flex; justify-content: center; margin: 0 0 18px; }
+      .sign-tile {
+        background: var(--sign-tile); border: 1px solid var(--line); border-radius: 12px;
+        padding: 14px; display: grid; place-items: center; min-width: 148px; min-height: 148px;
+      }
+      .sign-tile img { max-width: 180px; max-height: 180px; width: auto; height: auto; display: block; }
+      .opts { display: grid; gap: 10px; }
+      .opt {
+        display: flex; align-items: flex-start; gap: 12px; width: 100%; text-align: left;
+        background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px;
+        padding: 13px 14px; color: var(--ink); font-size: 16px; line-height: 1.4;
+        transition: border-color .12s ease, background .12s ease;
+      }
+      .opt:hover:not(:disabled) { border-color: var(--ink-3); }
+      .opt:disabled { cursor: default; opacity: 1; }
+      .opt .letter {
+        flex: none; width: 28px; height: 28px; border-radius: 50%; margin-top: -1px;
+        border: 1.5px solid var(--line); display: grid; place-items: center;
+        font-size: 13px; font-weight: 700; color: var(--ink-2); background: var(--surface);
+      }
+      .opt.selected { border-color: var(--blue); background: var(--blue-soft); }
+      .opt.selected .letter { border-color: var(--blue); background: var(--blue); color: #fff; }
+      @media (prefers-color-scheme: dark) { .opt.selected .letter { color: #101216; } }
+      .opt.correct { border-color: var(--green); background: var(--green-soft); }
+      .opt.correct .letter { border-color: var(--green); background: var(--green); color: #fff; }
+      .opt.wrong { border-color: var(--red); background: var(--red-soft); }
+      .opt.wrong .letter { border-color: var(--red); background: var(--red); color: #fff; }
+      .opt .mark { margin-left: auto; flex: none; font-weight: 800; font-size: 17px; line-height: 1.3; }
+      .opt.correct .mark { color: var(--green); }
+      .opt.wrong .mark { color: var(--red); }
+      .feedback {
+        margin-top: 14px; border-radius: 10px; padding: 12px 14px; font-size: 15px; font-weight: 600;
+        display: flex; gap: 10px; align-items: flex-start;
+      }
+      .feedback.good { background: var(--green-soft); color: var(--green); }
+      .feedback.bad { background: var(--red-soft); color: var(--red); }
+      .feedback .ans { font-weight: 500; color: var(--ink); }
+
+      .quiz-nav { display: flex; gap: 10px; margin-top: 16px; align-items: stretch; }
+      .btn {
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 12px; padding: 11px 18px; font-weight: 700; font-size: 15.5px;
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        transition: border-color .12s ease, background .12s ease;
+      }
+      .btn:hover { border-color: var(--ink-3); }
+      .btn.primary { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+      .btn.primary:hover { background: var(--crimson-dark); border-color: var(--crimson-dark); }
+      .btn.blue { background: var(--blue); border-color: var(--blue); color: #fff; }
+      @media (prefers-color-scheme: dark) { .btn.blue { color: #101216; } }
+      .btn.grow { flex: 1; }
+      .btn:disabled { opacity: .45; cursor: default; }
+      .btn.danger-ghost { color: var(--red); }
+
+      .palette-toggle { margin-top: 14px; width: 100%; }
+      .palette {
+        display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 8px; margin-top: 12px;
+      }
+      .palette button {
+        height: 42px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--surface);
+        font-family: "IBM Plex Mono", monospace; font-size: 14px; font-weight: 600; color: var(--ink-2);
+      }
+      .palette button.answered { background: var(--blue-soft); border-color: var(--blue); color: var(--blue); }
+      .palette button.current { outline: 2px solid var(--crimson); outline-offset: 1px; color: var(--ink); }
+      .quit-row { margin-top: 18px; text-align: center; }
+      .quit-row button { background: none; border: none; color: var(--ink-3); font-weight: 600; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; padding: 8px 12px; }
+
+      /* ---------- results ---------- */
+      .result-hero { text-align: center; padding: 34px 0 8px; }
+      .verdict {
+        display: inline-block; font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+        padding: 6px 14px; border-radius: 999px; margin-bottom: 14px;
+      }
+      .verdict.pass { background: var(--green-soft); color: var(--green); }
+      .verdict.fail { background: var(--red-soft); color: var(--red); }
+      .verdict.done { background: var(--blue-soft); color: var(--blue); }
+      .score-big { font-size: 64px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+      .score-big small { font-size: 26px; color: var(--ink-3); font-weight: 700; }
+      .result-sub { color: var(--ink-2); margin-top: 8px; font-size: 16px; }
+      .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0 4px; }
+      @media (max-width: 480px) { .stat-row { grid-template-columns: repeat(3, 1fr); } .stat b { font-size: 17px !important; } }
+      .stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 8px; text-align: center; box-shadow: var(--shadow); }
+      .stat b { display: block; font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+      .stat span { font-size: 11.5px; color: var(--ink-2); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+      .cat-breakdown { margin-top: 6px; }
+      .cat-breakdown .row { display: flex; align-items: center; gap: 10px; padding: 9px 2px; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+      .cat-breakdown .row:last-child { border-bottom: none; }
+      .cat-breakdown .row .nm { flex: 1; font-weight: 600; }
+      .cat-breakdown .bar { flex: 1.2; height: 7px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+      .cat-breakdown .bar i { display: block; height: 100%; background: var(--green); }
+      .cat-breakdown .sc { font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600; color: var(--ink-2); min-width: 44px; text-align: right; }
+      .result-actions { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
+      .result-actions .btn { flex: 1; min-width: 140px; }
+
+      .review-item {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 16px 18px; margin-bottom: 10px; box-shadow: var(--shadow);
+      }
+      .review-item .rq { font-weight: 600; font-size: 16px; margin: 0 0 6px; line-height: 1.45; }
+      .review-item .rq .qn { color: var(--crimson); font-family: "IBM Plex Mono", monospace; font-size: 12.5px; display: block; margin-bottom: 4px; letter-spacing: .05em; }
+      .review-item .sign-wrap { justify-content: flex-start; margin: 8px 0; }
+      .review-item .sign-tile { min-width: 104px; min-height: 104px; padding: 10px; }
+      .review-item .sign-tile img { max-width: 120px; max-height: 120px; }
+      .ans-line { font-size: 14.5px; margin: 4px 0; display: flex; gap: 8px; align-items: flex-start; }
+      .ans-line .tag { flex: none; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; margin-top: 2px; }
+      .ans-line.yours.right .tag { background: var(--green-soft); color: var(--green); }
+      .ans-line.yours.wrong .tag { background: var(--red-soft); color: var(--red); }
+      .ans-line.correct-line .tag { background: var(--green-soft); color: var(--green); }
+      .ans-line.skipped { color: var(--ink-3); }
+
+      /* ---------- study ---------- */
+      .study-controls { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 16px 0 10px; }
+      .search-box { position: relative; }
+      .search-box svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--ink-3); pointer-events: none; }
+      .search-box input {
+        width: 100%; padding: 12px 14px 12px 40px; border-radius: 12px; border: 1.5px solid var(--line);
+        background: var(--surface); color: var(--ink); font: inherit; font-size: 16px;
+      }
+      .search-box input:focus { outline: 2px solid var(--blue); outline-offset: 0; border-color: transparent; }
+      .filter-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+      .fchip {
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--ink-2);
+        border-radius: 999px; padding: 7px 13px; font-size: 13.5px; font-weight: 600; min-height: 36px;
+      }
+      .fchip.active { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+      .study-count { font-size: 13.5px; color: var(--ink-3); font-weight: 600; margin: 4px 2px 12px; }
+      .study-item {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 16px 18px; margin-bottom: 10px; box-shadow: var(--shadow);
+      }
+      .study-item .sq { font-weight: 600; font-size: 16px; margin: 0; line-height: 1.45; }
+      .study-item .sq .qn { color: var(--crimson); font-family: "IBM Plex Mono", monospace; font-size: 12.5px; display: block; margin-bottom: 4px; letter-spacing: .05em; }
+      .study-item .sq .qn .catlab { color: var(--ink-3); font-family: "Libre Franklin", sans-serif; text-transform: uppercase; letter-spacing: .06em; font-size: 11px; font-weight: 700; margin-left: 8px; }
+      .study-item .sign-wrap { justify-content: flex-start; margin: 10px 0 4px; }
+      .study-item .sign-tile { min-width: 104px; min-height: 104px; padding: 10px; }
+      .study-item .sign-tile img { max-width: 120px; max-height: 120px; }
+      .study-opts { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+      .study-opts li {
+        display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: var(--ink-2);
+        padding: 8px 10px; border-radius: 9px; border: 1px solid transparent;
+      }
+      .study-opts li .letter {
+        flex: none; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--line);
+        display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--ink-3);
+      }
+      .study-opts li.is-answer { background: var(--green-soft); color: var(--ink); font-weight: 600; border-color: var(--green); }
+      .study-opts li.is-answer .letter { background: var(--green); border-color: var(--green); color: #fff; }
+      .study-opts li.is-answer .tick { margin-left: auto; color: var(--green); font-weight: 800; flex: none; }
+      .empty-note { text-align: center; color: var(--ink-3); padding: 36px 10px; font-weight: 600; }
+      .show-more { width: 100%; margin-top: 4px; }
+
+      .back-link {
+        display: inline-flex; align-items: center; gap: 6px; background: none; border: none;
+        color: var(--ink-2); font-weight: 700; font-size: 15px; padding: 10px 4px; margin-top: 8px;
+      }
+      .back-link svg { width: 18px; height: 18px; }
+      .view-title { font-size: 24px; font-weight: 800; letter-spacing: -0.015em; margin: 2px 0 4px; }
+      .view-sub { color: var(--ink-2); margin: 0 0 18px; font-size: 15px; }
+
+      .confirm-box {
+        background: var(--amber-soft); border: 1px solid var(--amber); color: var(--ink);
+        border-radius: 12px; padding: 14px 16px; margin-top: 16px; font-size: 15px;
+      }
+      .confirm-box .row { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+      .confirm-box .row .btn { flex: 1; min-width: 120px; }
+
+      footer.colophon { margin-top: 44px; border-top: 1px solid var(--line); padding-top: 16px; color: var(--ink-3); font-size: 13px; }
+      @media (prefers-reduced-motion: reduce) {
+        * { transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topstrip">
+      <div class="topstrip-inner">
+        <span class="dot"></span>
+        <span>Department of Transport Management · Nepal</span>
+        <span class="right">Written Exam Booklet · FY 2082/83</span>
+      </div>
+    </div>
+
+    <div class="wrap">
+
+      <!-- ================= HOME ================= -->
+      <section id="view-home">
+        <div class="hero">
+          <h1>Nepal Driving License <span class="accent">Written Exam</span> Practice</h1>
+          <p>All 500 questions from the official Category A &amp; K booklet — practise by topic, browse the full question bank, or sit a timed mock exam marked exactly like the real test.</p>
+        </div>
+
+        <div class="fact-row">
+          <div class="fact"><b>500</b><span>Questions</span></div>
+          <div class="fact"><b>A &amp; K</b><span>Categories</span></div>
+          <div class="fact"><b>60%</b><span>Pass mark</span></div>
+          <div class="fact"><b>2082/83</b><span>Fiscal year</span></div>
+        </div>
+        <p class="booklet-note"><b>Category A</b> — motorcycle, scooter &amp; moped · <b>Category K</b> — scooter &amp; moped. Questions are taken word-for-word from the Department of Transport Management booklet for FY 2082/83.</p>
+
+        <h2 class="section-title">Choose how to prepare</h2>
+
+        <button class="mode-card" id="btn-mock">
+          <span class="mode-icon exam">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </span>
+          <span>
+            <h3>Mock Exam</h3>
+            <p>25 questions · 100 marks · 30 minutes. Drawn with the official category weightage and marked against the 60% pass mark — just like the real exam.</p>
+          </span>
+          <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </button>
+
+        <button class="mode-card" id="btn-practice">
+          <span class="mode-icon practice">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          </span>
+          <span>
+            <h3>Practice by Category</h3>
+            <p>Drill one topic at a time — or shuffle all 500 — with instant right/wrong feedback and the correct answer shown after every question.</p>
+          </span>
+          <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </button>
+
+        <button class="mode-card" id="btn-study">
+          <span class="mode-icon study">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+          </span>
+          <span>
+            <h3>Study &amp; Browse</h3>
+            <p>Read through the whole booklet with every correct answer marked. Search any topic and filter by category.</p>
+          </span>
+          <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </button>
+
+        <h2 class="section-title">Mock exam weightage</h2>
+        <div class="panel">
+          <table class="weight-table">
+            <thead><tr><th>Category</th><th class="num">Questions</th><th class="num">Marks</th></tr></thead>
+            <tbody id="weight-body"></tbody>
+          </table>
+        </div>
+        <p class="booklet-note">In the real written exam you get <b>30 minutes</b> for 25 questions. Each correct answer is worth <b>4 marks</b> (100 total) and you need <b>60 marks</b> to pass. There is no negative marking.</p>
+
+        <footer class="colophon">Question bank: <i>Driving License Written Exam Booklet, Category A &amp; K</i>, Department of Transport Management, Government of Nepal, FY 2082/83. For practice only — always confirm current rules with the Department.</footer>
+      </section>
+
+      <!-- ================= CATEGORY PICKER ================= -->
+      <section id="view-cats" hidden>
+        <button class="back-link" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Back</button>
+        <h2 class="view-title">Practice by category</h2>
+        <p class="view-sub">Pick a topic to drill, or shuffle the full bank. You get instant feedback after every answer.</p>
+        <div class="cat-list" id="cat-list"></div>
+      </section>
+
+      <!-- ================= QUIZ ================= -->
+      <section id="view-quiz" hidden>
+        <div class="quiz-head">
+          <div class="quiz-meta">
+            <span class="chip cat" id="qz-cat">Category</span>
+            <span class="chip" id="qz-mode">Mode</span>
+            <span class="chip timer" id="qz-timer" hidden>30:00</span>
+            <span class="chip score" id="qz-score" hidden>Score 0</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="qz-progress"></div></div>
+          <div class="progress-label"><span id="qz-progress-label">Question 1 of 25</span><span id="qz-progress-pct"></span></div>
+        </div>
+
+        <div class="q-card">
+          <div class="q-num" id="qz-qnum">Question 1 · Booklet Q1</div>
+          <p class="q-text" id="qz-qtext"></p>
+          <div class="sign-wrap" id="qz-sign" hidden><div class="sign-tile"><img id="qz-sign-img" alt="Traffic sign" /></div></div>
+          <div class="opts" id="qz-opts"></div>
+          <div class="feedback" id="qz-feedback" hidden></div>
+        </div>
+
+        <div id="qz-confirm"></div>
+
+        <div class="quiz-nav">
+          <button class="btn" id="qz-prev">← Prev</button>
+          <button class="btn primary grow" id="qz-next">Next →</button>
+          <button class="btn blue grow" id="qz-submit" hidden>Submit exam</button>
+        </div>
+        <button class="btn palette-toggle" id="qz-palette-toggle" hidden>Question palette</button>
+        <div class="palette" id="qz-palette" hidden></div>
+        <div class="quit-row"><button id="qz-quit">Quit and go home</button></div>
+      </section>
+
+      <!-- ================= RESULTS ================= -->
+      <section id="view-result" hidden>
+        <div class="result-hero">
+          <span class="verdict" id="rs-verdict">Passed</span>
+          <div class="score-big"><span id="rs-score">0</span><small id="rs-score-max"> / 100</small></div>
+          <p class="result-sub" id="rs-sub"></p>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><b id="rs-correct">0</b><span>Correct</span></div>
+          <div class="stat"><b id="rs-wrong">0</b><span>Wrong</span></div>
+          <div class="stat"><b id="rs-time">0:00</b><span>Time used</span></div>
+        </div>
+
+        <h2 class="section-title">Score by category</h2>
+        <div class="panel cat-breakdown" id="rs-breakdown"></div>
+
+        <div class="result-actions">
+          <button class="btn primary" id="rs-retry">Try again</button>
+          <button class="btn" id="rs-home">Back to home</button>
+        </div>
+
+        <h2 class="section-title" id="rs-review-title">Review every question</h2>
+        <div id="rs-review"></div>
+
+        <div class="result-actions">
+          <button class="btn primary" id="rs-retry-2">Try again</button>
+          <button class="btn" id="rs-home-2">Back to home</button>
+        </div>
+      </section>
+
+      <!-- ================= STUDY ================= -->
+      <section id="view-study" hidden>
+        <button class="back-link" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Back</button>
+        <h2 class="view-title">Study the booklet</h2>
+        <p class="view-sub">All 500 questions with the correct answer marked in green.</p>
+        <div class="study-controls">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="study-search" placeholder="Search questions — try “helmet”, “fine”, “engine”…" autocomplete="off" />
+          </div>
+          <div class="filter-chips" id="study-chips"></div>
+        </div>
+        <p class="study-count" id="study-count"></p>
+        <div id="study-list"></div>
+        <button class="btn show-more" id="study-more" hidden>Show more questions</button>
+      </section>
+
+    </div>
+
+    <script>
+      "use strict";
+      var QUESTIONS = [{"id":1,"category":"Vehicle Operation","question":"While riding a motorcycle/scooter on the road, which of the following actions should not be done?","options":["Talking on a mobile phone","Smoking while driving","Ignoring traffic signals","All of the above"],"answer":3},{"id":2,"category":"Vehicle Operation","question":"What is a zebra crossing used for?","options":["For standing","For pedestrians to cross the road","For stopping vehicles","To increase vehicle speed"],"answer":1},{"id":3,"category":"Vehicle Operation","question":"What should a motorcycle/scooter do in heavy traffic conditions?","options":["Drive on the footpath","Change lanes to get ahead","Drive slowly and patiently in your own lane","None of the above"],"answer":2},{"id":4,"category":"Vehicle Operation","question":"Which gear should be used while riding a motorcycle on a steep uphill?","options":["First gear","Second gear","Third gear","Fourth gear"],"answer":0},{"id":5,"category":"Vehicle Operation","question":"From which side should overtaking be done?","options":["From the left side","From the right side","From both sides","All of the above"],"answer":1},{"id":6,"category":"Vehicle Operation","question":"Which of the following is a duty of a driver?","options":["Drive carefully","Follow traffic rules","Avoid prohibited actions","All of the above"],"answer":3},{"id":7,"category":"Vehicle Operation","question":"What should be done if a moving motorcycle needs to stop suddenly?","options":["Pull the clutch and press both brakes simultaneously","Press the rear brake strongly","Turn off the engine","Shift down gear, pull clutch, and press both brakes simultaneously"],"answer":3},{"id":8,"category":"Vehicle Operation","question":"Which is the authority responsible for the registration of a motorcycle/scooter?","options":["Department of Transport Management","District Administration Office","Transport Management Office","Ministry of Physical Infrastructure and Transport"],"answer":2},{"id":9,"category":"Vehicle Operation","question":"When is the use of headlights mandatory?","options":["Daytime only","Night and low visibility","Only on empty roads","In a traffic jam"],"answer":2},{"id":10,"category":"Vehicle Operation","question":"What is an embossed number plate?","options":["A plate with letters and numbers written in enamel","Hand-written on the body of the vehicle","A security-integrated aluminum plate with raised letters and numbers","None of the above"],"answer":2},{"id":11,"category":"Vehicle Operation","question":"Which light should be used when parking a vehicle at night?","options":["Headlight","Side light","Parking light","Emergency light"],"answer":2},{"id":12,"category":"Vehicle Operation","question":"What kind of form must be filled out to take the written examination for a driver’s license?","options":["Handwritten form","Online form via the department's website (dotm.gov.np)","Both A and B","No specific rule"],"answer":1},{"id":13,"category":"Vehicle Operation","question":"Which of the following is the role of a driving training center?","options":["Assist in filling out the license application form","Register the license application form","Provide training for the trial exam","Provide both theoretical and practical training for driving"],"answer":3},{"id":14,"category":"Vehicle Operation","question":"In which situation should a vehicle not be driven?","options":["Under the influence of alcohol","When feeling sleepy","Both A and B","None of the above"],"answer":2},{"id":15,"category":"Vehicle Operation","question":"For how long does a driver’s license remain in a probationary period?","options":["6 months","1 year","2 years","None of the above"],"answer":1},{"id":16,"category":"Vehicle Operation","question":"What happens if a pressure horn is used while driving?","options":["Imprisonment","Fine","Vehicle seizure","Nothing happens"],"answer":1},{"id":17,"category":"Vehicle Operation","question":"While crossing the road at a zebra crossing, whom should priority be given to?","options":["School children","Persons with physical disabilities","Elderly people","All of the above"],"answer":3},{"id":18,"category":"Vehicle Operation","question":"How should a driver signal to the vehicle ahead before overtaking?","options":["By honking the horn","By using the side indicator light","Both A and B","None of the above"],"answer":2},{"id":19,"category":"Vehicle Operation","question":"From which places should pedestrians cross the road?","options":["Zebra crossing","Subway","Overhead bridge","All of the above"],"answer":3},{"id":20,"category":"Vehicle Operation","question":"What should be done while driving in urban areas?","options":["Speed should be limited","Speed should be increased","Stop the vehicle","None of the above"],"answer":0},{"id":21,"category":"Vehicle Operation","question":"How should a vehicle be driven on a road section with a designated speed limit?","options":["Ignore the speed limit","Drive only within the designated speed limit","Drive slowly when the traffic police are seen","None of the above"],"answer":1},{"id":22,"category":"Vehicle Operation","question":"Which of the following is considered an emergency vehicle?","options":["All vehicles with white number plates","Diplomatic vehicles","Warships, fire trucks, and ambulances","Vehicles with green number plates"],"answer":2},{"id":23,"category":"Vehicle Operation","question":"What should you do when a vehicle behind is attempting to overtake?","options":["Increase your speed","Honk the horn","Do not give way","Turn on the left indicator and slow down to give way"],"answer":3},{"id":24,"category":"Vehicle Operation","question":"What colors are used to paint a zebra crossing?","options":["White and black","Yellow and white","Black and yellow","Yellow and blue"],"answer":0},{"id":25,"category":"Vehicle Operation","question":"How should you drive when approaching a turning?","options":["Use low gear as much as possible","Reduce speed","Honk 2–3 times before reaching the turn","All of the above"],"answer":3},{"id":26,"category":"Vehicle Operation","question":"What should be done when turning a vehicle to the right?","options":["Turn using the left indicator","switch on the headlights and turn","Turn using the right indicator","None of the above"],"answer":2},{"id":27,"category":"Vehicle Operation","question":"What kind of case can it be in a hit and run?","options":["Ordinary","Serious crime","No case will be filed","All of the above"],"answer":1},{"id":28,"category":"Vehicle Operation","question":"What should a driver do when entering the main road from a side road?","options":["Enter the road at speed","Stop the vehicle in the middle of the main road","Enter at a safe speed while giving a signal","Enter without giving a signal"],"answer":2},{"id":29,"category":"Vehicle Operation","question":"When should the rearview (looking) mirror be used?","options":["while overtaking","while reversing","while turning right or left","In all of the above situations"],"answer":3},{"id":30,"category":"Vehicle Operation","question":"What is the main way to avoid serious accidents while riding a motorcycle/scooter?","options":["Drive slowly","Inspect the condition of the vehicle before riding","Wear a helmet","All of the above"],"answer":3},{"id":31,"category":"Vehicle Operation","question":"Why is the chance of an accident higher at night than during the day?","options":["Higher speed and lower visibility","Due to potholes in the road","Due to consumption of alcohol","All of the above"],"answer":3},{"id":32,"category":"Vehicle Operation","question":"What should be given special attention to while driving in the rain?","options":["Slippery tires","Brakes may not work","Splashing mud on pedestrians","All of the above"],"answer":3},{"id":33,"category":"Vehicle Operation","question":"How can one know that the speed of the vehicle in front is decreasing?","options":["From the brake light","From the driver's hand signal","From reduced smoke from the silencer","None of the above"],"answer":0},{"id":34,"category":"Vehicle Operation","question":"In which situations should overtaking not be done?","options":["At a zebra crossing","When the vehicle ahead is already overtaking","In foggy conditions","All of the above"],"answer":3},{"id":35,"category":"Vehicle Operation","question":"What safety checks are necessary before riding a petrol-powered motorcycle?","options":["Check the condition of the vehicle","Check the fuel level","Check the condition of the clutch and accelerator","All of the above"],"answer":3},{"id":36,"category":"Vehicle Operation","question":"What should not be done while driving in front of schools and hospitals?","options":["Honk the horn","Drive at high speed","Overtake","All of the above"],"answer":3},{"id":37,"category":"Vehicle Operation","question":"What is meant by lane discipline?","options":["Stopping at a zebra crossing","Driving only within your lane","Stopping at a red light","Not consuming alcohol"],"answer":1},{"id":38,"category":"Vehicle Operation","question":"Which vehicles are not limited by speed restrictions?","options":["Fire trucks and ambulances","Tourist service vehicles","Government vehicles","Diplomatic vehicles"],"answer":0},{"id":39,"category":"Vehicle Operation","question":"Why is the footpath constructed?","options":["To ride motorcycles during traffic jams","To protect nearby homes and shops","For pedestrians to walk","To store construction materials"],"answer":2},{"id":40,"category":"Vehicle Operation","question":"Which colors are used for road markings?","options":["White, yellow, and black","Green, black, and yellow","Blue and red","Black and yellow"],"answer":0},{"id":41,"category":"Vehicle Operation","question":"What does the continuous line in the middle of the road indicate?","options":["No stopping","No parking","Prohibited to overtake","None of the above"],"answer":2},{"id":42,"category":"Vehicle Operation","question":"What is a fire extinguisher?","options":["A device used to cool the engine","A device used to heat parts during winter","A device used to ignite fire","A device used to extinguish fire (fire extinguisher)"],"answer":3},{"id":43,"category":"Vehicle Operation","question":"What will you do if your mobile phone keeps ringing while riding a motorcycle?","options":["Pull over to a safe place, answer the phone, and talk after stopping","Pull over and hold the phone with the helmet and talk while riding","Stop in the middle of the road, talk, and then ride again","Do any of the above as necessary"],"answer":0},{"id":44,"category":"Vehicle Operation","question":"What will you do if an ambulance comes behind your vehicle?","options":["Stop the vehicle","Slowly pull to the side and give way with the indicator","Increase speed","Overtake"],"answer":1},{"id":45,"category":"Vehicle Operation","question":"What should not be done while driving?","options":["Talking on the mobile phone","Driving under the influence of alcohol","Overtaking recklessly","All of the above"],"answer":3},{"id":46,"category":"Vehicle Operation","question":"Which is the most registered type of vehicle in Nepal?","options":["Car","Bus","Motorcycle","E-rickshaw"],"answer":2},{"id":47,"category":"Vehicle Operation","question":"What must be pressed every time you change gears on a motorcycle?","options":["Clutch","Headlight","Foot brake","All of the above"],"answer":0},{"id":48,"category":"Vehicle Operation","question":"Between an uphill and a downhill vehicle, which one should be given first priority?","options":["The vehicle coming downhill","The vehicle climbing uphill","Either can be given priority","All of the above"],"answer":1},{"id":49,"category":"Vehicle Operation","question":"What should be done when turning a vehicle to the left?","options":["Turn using the left indicator","Turn on the headlight and turn","Turn using the right indicator","None of the above"],"answer":0},{"id":50,"category":"Vehicle Operation","question":"Which light should be turned on while turning a vehicle?","options":["Fog light","Headlight","Brake light","Side indicator light"],"answer":3},{"id":51,"category":"Vehicle Operation","question":"What is an automatic traffic light?","options":["Traffic signal used at a trial center","Automatic traffic light installed on roads","Light that turns on when the brake is applied","None of the above"],"answer":1},{"id":52,"category":"Vehicle Operation","question":"How should pedestrians cross the road?","options":["By running across","While talking on the phone","By walking at a steady pace","Slowly using the zebra crossing"],"answer":3},{"id":53,"category":"Vehicle Operation","question":"What must an electric scooter do among the following?","options":["Follow traffic rules","Obtain a driver’s license","Be ridden only with a helmet","All of the above"],"answer":3},{"id":54,"category":"Vehicle Operation","question":"In which gear should the vehicle be during overtaking","options":["First gear","Top gear","Suitable gear according to need","Any gear"],"answer":2},{"id":55,"category":"Vehicle Operation","question":"From which office is the driver’s license renewed?","options":["Traffic Police Office","Department of Transport Management","Transport Management Office","Vehicle Testing Office"],"answer":2},{"id":56,"category":"Vehicle Operation","question":"Which vehicle is used to take a patient to the hospital?","options":["Fire truck","Ambulance","Hearse","Taxi"],"answer":1},{"id":57,"category":"Vehicle Operation","question":"What does vehicle security refer to among the following?","options":["Parking on the road","Keeping the vehicle in neutral","Locking the vehicle","Parking on a slope"],"answer":2},{"id":58,"category":"Vehicle Operation","question":"What causes most motorcycle accidents?","options":["Driving at uncontrolled speed","Not following traffic rules","Carelessness","All of the above"],"answer":3},{"id":59,"category":"Vehicle Operation","question":"What color is used to mark the edge of the road?","options":["Black","Red","Yellow","White"],"answer":2},{"id":60,"category":"Vehicle Operation","question":"From which lane should a vehicle be driven at low speed?","options":["From the middle","From the left","From the right","None of the above"],"answer":1},{"id":61,"category":"Vehicle Operation","question":"What will you do if a fire truck comes behind your vehicle?","options":["Stop the vehicle","Turn on the side indicator and give way","Increase speed","Overtake"],"answer":1},{"id":62,"category":"Vehicle Operation","question":"Among the following, which is the most expensive part of a motorcycle?","options":["Engine","Disc pad","Chain sprocket","Clutch plate"],"answer":0},{"id":63,"category":"Vehicle Operation","question":"What should you pay attention to while driving a vehicle?","options":["Observe where the vehicle in front is heading","Drive within your own lane as much as possible","Maintain distance from the vehicle ahead","All of the above"],"answer":3},{"id":64,"category":"Vehicle Operation","question":"What should not be done when a vehicle behind is trying to overtake?","options":["Increase the speed of your own vehicle","Honk the horn","Ignore the situation","All of the above"],"answer":3},{"id":65,"category":"Vehicle Operation","question":"Which government body regulates vehicle traffic?","options":["Department of Transport Management","Traffic Police","Transport Management Offices","All of the above"],"answer":3},{"id":66,"category":"Vehicle Operation","question":"Which gear should be used if the wheel is submerged in water?","options":["First gear","Second gear","Reverse gear","Third gear"],"answer":0},{"id":67,"category":"Vehicle Operation","question":"How should a horn be used?","options":["Use only when absolutely necessary","Honk while driving constantly","Honk less because frequent use drains the battery","Don’t use the horn at all"],"answer":0},{"id":68,"category":"Vehicle Operation","question":"When should the side indicator be turned on?","options":["After the vehicle has turned","Before turning the vehicle","While turning the vehicle","None of the above"],"answer":1},{"id":69,"category":"Vehicle Operation","question":"What should be done if the traffic police stop a vehicle for a traffic rule violation?","options":["Insist there was no mistake","Stop the vehicle and ask what the mistake was","Escape from the traffic police","Abandon the vehicle and run away"],"answer":1},{"id":70,"category":"Vehicle Operation","question":"In what situations should you keep a greater distance from each other when driving?","options":["When there is no traffic jam","When the sun is shining","When it is not raining","When there is fog or mist"],"answer":3},{"id":71,"category":"Vehicle Operation","question":"What should you do when the vehicle of a Very Important Person (VIP/VVIP) is passing?","options":["Pull your vehicle to the side","Honk the horn","Slow down your vehicle","All of the above"],"answer":0},{"id":72,"category":"Vehicle Operation","question":"What should you do if a siren-equipped emergency vehicle comes behind your vehicle?","options":["Stop your vehicle","Slowly move to the side","Increase your speed","Overtake"],"answer":1},{"id":73,"category":"Vehicle Operation","question":"In the L.P.S.E. (Drug Test), what does THC stand for?","options":["Tetra Hydro Cannabinols","Technical Hydro Camera","Tetra Hyper Canals","Tetra Hyper Cannabinols"],"answer":0},{"id":74,"category":"Vehicle Operation","question":"What is the function of the accelerator?","options":["Used in top gear","Increases the speed of the vehicle","Maintains air pressure","None of the above"],"answer":1},{"id":75,"category":"Vehicle Operation","question":"Where should you stop your vehicle at a red light or traffic signal?","options":["On the zebra crossing","In the left lane","Before the stop line","On the white or yellow line"],"answer":2},{"id":76,"category":"Vehicle Operation","question":"What is the purpose of honking the horn at a bend/turn?","options":["To make noise","To alert other drivers","To have fun","To increase traffic"],"answer":1},{"id":77,"category":"Vehicle Operation","question":"In what places should vehicle speed be reduced?","options":["At a T-junction","At a crossroad","In densely populated areas","All of the above"],"answer":3},{"id":78,"category":"Vehicle Operation","question":"What should be done for safer motorcycle riding downhill?","options":["Turn on the headlight","Press the clutch","Use first gear and brake slowly","None of the above"],"answer":2},{"id":79,"category":"Vehicle Operation","question":"Which vehicle drivers are not required to carry vehicle documents while traveling?","options":["Moped","Scooter","Motorcycle","Geared bicycle"],"answer":3},{"id":80,"category":"Vehicle Operation","question":"What type of road is suitable for riding a motorcycle in first gear?","options":["Uphill road","Flat road","Curvy road","All of the above"],"answer":0},{"id":81,"category":"Vehicle Operation","question":"What is the responsibility of a driver in case of an accident?","options":["Not removing the vehicle or other objects from the road","Informing the police immediately (100 or 103)","Sending the injured to the hospital immediately","All of the above"],"answer":3},{"id":82,"category":"Vehicle Operation","question":"While riding which vehicle is the use of a helmet not mandatory?","options":["Motorcycle","Scooter","Bicycle","Moped"],"answer":2},{"id":83,"category":"Vehicle Operation","question":"What is meant by safe parking?","options":["Parking in a no-parking zone","Parking in a designated parking area","Parking in any space","Parking on the road"],"answer":1},{"id":84,"category":"Vehicle Operation","question":"During thick fog or mist, which light should be turned on to see the vehicle?","options":["Headlight","Brake light","Fog light","Side light"],"answer":2},{"id":85,"category":"Vehicle Operation","question":"When does the red rear light of a vehicle turn on?","options":["When accelerating","When pressing the clutch","When honking","When braking"],"answer":3},{"id":86,"category":"Vehicle Operation","question":"Which of the following is not considered an electric vehicle?","options":["E-rickshaw","Trolley bus","Gas-powered tempo","Electric vehicle (EV)"],"answer":2},{"id":87,"category":"Vehicle Operation","question":"How should you drive near a hospital or school?","options":["Carefully","Slowly","Without honking","All of the above"],"answer":3},{"id":88,"category":"Vehicle Operation","question":"What happens when tire pressure is low?","options":["Mileage increases","Control gets better","Fuel consumption increases","Speed increases"],"answer":2},{"id":89,"category":"Vehicle Operation","question":"What is the main function of the engine?","options":["To keep the vehicle in balance","To convert fuel into power","To apply brakes","To turn the steering"],"answer":1},{"id":90,"category":"Vehicle Operation","question":"What should be done when approaching a T- junction?","options":["Let vehicles from left and right pass","Stop the vehicle","Slow down and proceed only when the way is clear","All of the above"],"answer":2},{"id":91,"category":"Vehicle Operation","question":"In what order do traffic lights operate on the road?","options":["Green, Red, Yellow","Red, Green, Yellow","Green, Yellow, Red","Yellow, Green, Red"],"answer":2},{"id":92,"category":"Vehicle Operation","question":"What color is the fog light in front of a vehicle?","options":["Red","Yellow","Green","Blue"],"answer":1},{"id":93,"category":"Vehicle Operation","question":"In which situations should a vehicle be stopped?","options":["When traffic lights at intersections signal to stop","At zebra crossings where people are crossing","When a traffic officer signals to stop","All of the above"],"answer":3},{"id":94,"category":"Vehicle Operation","question":"Where should the Bluebook (vehicle registration document) be kept?","options":["At home","At the Transport Office","With the driver","Anywhere"],"answer":2},{"id":95,"category":"Vehicle Operation","question":"In a petrol-powered motorcycle, what does the right foot control?","options":["Clutch","Brake","Accelerator","All of the above"],"answer":1},{"id":96,"category":"Vehicle Operation","question":"What kind of clothing is best for a scooter or motorcycle rider to wear at night?","options":["Fluorescent jacket (Reflective Suspension Belt) or bright clothing","Life jacket","Raincoat","None of the above"],"answer":0},{"id":97,"category":"Vehicle Operation","question":"What does the left foot control on a petrol-powered motorcycle?","options":["Clutch","Brake","Accelerator","Gear"],"answer":3},{"id":98,"category":"Vehicle Operation","question":"How do police check if a driver has consumed alcohol during inspection?","options":["By using a breathalyzer","By asking them to drive fast","By asking the driver","None of the above"],"answer":0},{"id":99,"category":"Vehicle Operation","question":"What happens if you drive recklessly and aggressively?","options":["You arrive quickly","You defeat others","An accident can happen","All of the above"],"answer":2},{"id":100,"category":"Vehicle Operation","question":"What does the left hand control on a petrol-powered motorcycle?","options":["Clutch","Brake","Accelerator","Both A and B"],"answer":0},{"id":101,"category":"Vehicle Operation","question":"What does the right hand control on a two- wheeler?","options":["Clutch","Front brake","Accelerator","Both B and C"],"answer":3},{"id":102,"category":"Vehicle Operation","question":"On which wheel does the foot brake work in a petrol- powered motorcycle?","options":["Both wheels","Front wheel","Rear wheel","None of the above"],"answer":2},{"id":103,"category":"Vehicle Operation","question":"Which gear is not found on a petrol-powered motorcycle?","options":["Neutral","First gear","Reverse gear","Second gear"],"answer":2},{"id":104,"category":"Vehicle Operation","question":"On what kind of road is brake failure most dangerous?","options":["Downhill road","Paved road","Flat road","Dirt road"],"answer":0},{"id":105,"category":"Vehicle Operation","question":"What should be paid attention to while riding a motorcycle/scooter?","options":["Condition of the vehicle","Road condition","Weather condition","All of the above"],"answer":3},{"id":106,"category":"Vehicle Operation","question":"What should be done to maintain the tires of a motorcycle/scooter?","options":["Ride in top gear","Ride with low air pressure","Maintain correct air pressure","None of the above"],"answer":2},{"id":107,"category":"Vehicle Operation","question":"How do you start your motorcycle?","options":["Check the gear","Apply the brake","Check the fuel","All of above"],"answer":3},{"id":108,"category":"Vehicle Operation","question":"What is the maximum speed limit in urban areas?","options":["10 km/h","20 km/h","40 km/h","No specific limit"],"answer":2},{"id":109,"category":"Vehicle Operation","question":"Where vehicles should be driven at a slower speed?","options":["Under an overpass","On a one-way street","On a two-way street","At pedestrian crossings"],"answer":3},{"id":110,"category":"Vehicle Operation","question":"What condition of a motorcycle/scooter makes it unfit for driving?","options":["Faded paint","Runs on gas","No rear seat belt","Broken brakes"],"answer":3},{"id":111,"category":"Vehicle Operation","question":"What quality should a driver possess?","options":["Patience","Kindness toward others","Ability to anticipate situations","All of the above"],"answer":3},{"id":112,"category":"Vehicle Operation","question":"Where is parking a vehicle not allowed?","options":["In front of house or office gates","At the zebra crossing","In the middle of the road","All of the above"],"answer":3},{"id":113,"category":"Vehicle Operation","question":"What should a driver do at a zebra crossing?","options":["Honk the horn","Increase speed","Proceed, considering the condition of pedestrians","Stop and wait"],"answer":2},{"id":114,"category":"Vehicle Operation","question":"What should you do if your motorcycle breaks down in the middle of the road?","options":["Use the double stand","Turn on the wiper","Increase speed","Move to the side safely, considering traffic"],"answer":3},{"id":115,"category":"Vehicle Operation","question":"In what situation should you switch from high beam to low beam headlights?","options":["When no vehicles are visible on the road","When vehicles are approaching from the opposite direction","When the road ahead is not clearly visible","None of the above"],"answer":1},{"id":116,"category":"Vehicle Operation","question":"When is it dangerous to ride a motorcycle while pressing the clutch?","options":["On a downhill","At high speed","On curves","All of the above"],"answer":3},{"id":117,"category":"Vehicle Operation","question":"What causes a motorcycle’s speed to increase?","options":["When the choke is turned on","When downshifting gears","When the accelerator is pressed","All of the above"],"answer":2},{"id":118,"category":"Vehicle Operation","question":"In which situation should you not signal to overtake another vehicle?","options":["On a turn","When a vehicle is coming from the opposite direction","When the road ahead is narrow","All of the above"],"answer":3},{"id":119,"category":"Vehicle Operation","question":"Who is considered a driver?","options":["A skilled vehicle operator","A person with a valid driver’s license","Someone knowledgeable about automobiles","None of the above"],"answer":1},{"id":120,"category":"Vehicle Operation","question":"What does a scooter rider control with the right foot?","options":["Clutch","Rear brake","Front brake","None of the above"],"answer":3},{"id":121,"category":"Vehicle Operation","question":"What are the responsibilities of a vehicle driver?","options":["Drive safely","Follow lane discipline","Drive according to traffic signals","All of the above"],"answer":3},{"id":122,"category":"Vehicle Operation","question":"What must a motorcycle rider always carry?","options":["Bluebook","Driver’s license","Helmet","All of the above"],"answer":3},{"id":123,"category":"Vehicle Operation","question":"Where is overtaking not allowed?","options":["At T-junctions","At crossroads","On turns or curves","All of the above"],"answer":3},{"id":124,"category":"Vehicle Operation","question":"Which vehicles must be given way while driving?","options":["Vehicles coming uphill","VIP vehicles","Emergency vehicles","All of the above"],"answer":3},{"id":125,"category":"Vehicle Operation","question":"What happens when driving in a tired state?","options":["It is safe","It is risky","It is good","Fast"],"answer":1},{"id":126,"category":"Vehicle Operation","question":"What are the essential qualities of a driver?","options":["Alertness","Patience","Politeness","All of the above"],"answer":3},{"id":127,"category":"Vehicle Operation","question":"What does a breathalyzer do?","options":["Checks for alcohol consumption","Checks for drug use","Checks speed of the vehicle","Checks tire pressure"],"answer":0},{"id":128,"category":"Vehicle Operation","question":"Who should be given first priority at a zebra crossing?","options":["Pedestrians","Large vehicles","Vehicles trying to overtake from behind","All of the above"],"answer":0},{"id":129,"category":"Vehicle Operation","question":"What does a white double line on the road signify?","options":["No overtaking","No lane change","Both A and B","None of the above"],"answer":2},{"id":130,"category":"Vehicle Operation","question":"What does \"L.P.S.E.\" stand for?","options":["Alcohol consumption","Drug consumption","Reckless driving","None of the above"],"answer":1},{"id":131,"category":"Vehicle Act & Rules","question":"Within how long can a driving license be renewed after expiry without a fine?","options":["1 month","2 months","3 months","4 months"],"answer":2},{"id":132,"category":"Vehicle Act & Rules","question":"What is the punishment if someone drives with the intent to kill and causes death?","options":["Nothing happens","Life imprisonment with property confiscation","Life imprisonment","20 years of imprisonment"],"answer":2},{"id":133,"category":"Vehicle Act & Rules","question":"What color letters are used on the embossed number plate of a government motorcycle?","options":["Black letter on a white plate","Black yellow letter on a yellow plate","Red letter on a white plate","None of the above"],"answer":2},{"id":134,"category":"Vehicle Act & Rules","question":"What is the maximum speed limit for motorcycles per hour?","options":["50 km/h","60 km/h","70 km/h","No such rule"],"answer":0},{"id":135,"category":"Vehicle Act & Rules","question":"Up to how many years old public vehicles are not allowed to operate?","options":["10 years","15 years","20 years","25 years"],"answer":2},{"id":136,"category":"Vehicle Act & Rules","question":"In which of the following conditions can traffic police take action?","options":["Driving without number plate","Driving under influence","Driving on the wrong side","All of the above"],"answer":3},{"id":137,"category":"Vehicle Act & Rules","question":"What type of vehicles can be driven with a category 'A' driving license?","options":["Car","Tractor","Motorcycle, scooter, moped and E Scooter","Auto-rickshaw"],"answer":2},{"id":138,"category":"Vehicle Act & Rules","question":"What is a vehicle called that is authorized to provide transport services to foreign tourists?","options":["Public vehicle","Meter taxi","Tourist vehicle","Shared vehicle"],"answer":2},{"id":139,"category":"Vehicle Act & Rules","question":"What type of vehicles can be driven with a class 'K' driving license?","options":["Motorcycle and scooter","Scooter and moped","Motorcycle, scooter, and moped","Motorcycle and moped"],"answer":1},{"id":140,"category":"Vehicle Act & Rules","question":"After how many violations of the rules can a driving license be suspended?","options":["2 times","3 times","More than 4 times","More than 5 times"],"answer":3},{"id":141,"category":"Vehicle Act & Rules","question":"After how many rule violations can a driving license be suspended?","options":["More than 3 times","More than 4 times","More than 5 times","More than 1 time"],"answer":2},{"id":142,"category":"Vehicle Act & Rules","question":"Which office issues a recommendation letter for a lost driving license?","options":["Ward office","District administration office","Traffic police office","Transport Management Office"],"answer":2},{"id":143,"category":"Vehicle Act & Rules","question":"What is the application fee for a driving license?","options":["Rs. 200","Rs. 500","Rs. 1000","Rs. 1500"],"answer":1},{"id":144,"category":"Vehicle Act & Rules","question":"What is the minimum age required to obtain a motorcycle driving license?","options":["16 years","17 years","18 years","20 years"],"answer":0},{"id":145,"category":"Vehicle Act & Rules","question":"Which vehicles are required to have third-party insurance?","options":["Commercial large and small vehicles","Private large and small vehicles","Motorcycles and scooters","All of the above"],"answer":3},{"id":146,"category":"Vehicle Act & Rules","question":"After how long of obtaining a driving license must it be renewed?","options":["6 months","1 year","10 years","5 years"],"answer":3},{"id":147,"category":"Vehicle Act & Rules","question":"Under which level of government do Transport Management Offices operate?","options":["Federal government","Provincial government","Local government","None of the above"],"answer":1},{"id":148,"category":"Vehicle Act & Rules","question":"What kind of vehicle does a green number plate indicate?","options":["Tourist vehicle","Public vehicle","Institutional vehicle","Diplomatic vehicle"],"answer":0},{"id":149,"category":"Vehicle Act & Rules","question":"Which of the following is included in the overall behavioral assessment during the practical exam?","options":["Basic vehicle check (brakes, tires, mirrors)","Wearing the helmet strap properly","Not driving recklessly","All of the above"],"answer":3},{"id":150,"category":"Vehicle Act & Rules","question":"If the vehicle registration certificate is not renewed within how many years of expiry, it is automatically canceled?","options":["3 years","5 years","7 years","10 years"],"answer":1},{"id":151,"category":"Vehicle Act & Rules","question":"What is the punishment for driving an unregistered vehicle under the Motor Vehicles and Transport Management Act, 2049?","options":["Fine from Rs. 500 to 1,000","Fine from Rs. 1,000 to 5,000","One-month imprisonment","All of the above"],"answer":1},{"id":152,"category":"Vehicle Act & Rules","question":"In the event of failing the written examination or not participating within the examination time limit, after how much time is there a provision to be allowed to give the written examination again?","options":["After 15 days","After 1 month 15 days","After forty-five days","After 3 months"],"answer":3},{"id":153,"category":"Vehicle Act & Rules","question":"Where the tax for a scooter/motorcycle should be paid?","options":["Inland Revenue Office","Customs Office","Transport Management Office and Transport Service Office","Excise Duty Office"],"answer":2},{"id":154,"category":"Vehicle Act & Rules","question":"Which of the following is considered a public vehicle?","options":["Passenger bus","Diplomatic vehicle","Private vehicle","All of the above"],"answer":0},{"id":155,"category":"Vehicle Act & Rules","question":"Which of the following details is not mentioned in the driving license?","options":["Date of birth","Citizenship number","Educational qualification","Permanent address"],"answer":2},{"id":156,"category":"Vehicle Act & Rules","question":"What is the penalty, if a vehicle without a pollution check sticker is driven on restricted roads?","options":["Imprisonment","Vehicle seizure","Future driving ban","Fine"],"answer":3},{"id":157,"category":"Vehicle Act & Rules","question":"According to the Act, what is the minimum age to obtain a driving license for category ‘B’ and category ‘C’ vehicles?","options":["16 years","18 years","21 years","25 years"],"answer":1},{"id":158,"category":"Vehicle Act & Rules","question":"After passing the written test for a driving license, how many times can one take the practical test?","options":["1 time","2 times","3 times","4 times"],"answer":2},{"id":159,"category":"Vehicle Act & Rules","question":"What documents are required to obtain a driving license?","options":["Citizenship certificate","Medical fitness certificate","Both of the above","None of the above"],"answer":2},{"id":160,"category":"Vehicle Act & Rules","question":"Which of the following is not shown on an embossed number plate?","options":["Province name","Vehicle lot number","Government vehicle identification","Vehicle tax details"],"answer":3},{"id":161,"category":"Vehicle Act & Rules","question":"Which of the following is not a heavy vehicle?","options":["Bus and Truck","Loader and Crane","Fire truck and Tanker","Pickup and Van"],"answer":3},{"id":162,"category":"Vehicle Act & Rules","question":"What is the validity period of a pollution sticker for public vehicles?","options":["3 months","5 months","6 months","7 months"],"answer":2},{"id":163,"category":"Vehicle Act & Rules","question":"To obtain a driving license, which of the following types of examinations must be given?","options":["Written examination","Practical examination","Both A and B","Neither of them."],"answer":2},{"id":164,"category":"Vehicle Act & Rules","question":"What is the Bluebook (vehicle registration certificate)?","options":["Document listing complete vehicle details","Permit to drive a vehicle","Document listing vehicle’s permitted routes","None of the above"],"answer":0},{"id":165,"category":"Vehicle Act & Rules","question":"What is the validity period of a driving license?","options":["1 year","2 years","5 years","10 years"],"answer":3},{"id":166,"category":"Vehicle Act & Rules","question":"After how long will an expired driving license be automatically canceled if not renewed?","options":["1 year","3 years","5 years","10 years"],"answer":2},{"id":167,"category":"Vehicle Act & Rules","question":"Who sets the fare for inter-province public transport vehicles?","options":["Vehicle Fitness Test Center (VFTC)","Traffic Police","District Administration Office","Department of Transport Management"],"answer":3},{"id":168,"category":"Vehicle Act & Rules","question":"What documents must a driver carry at all times?","options":["Vehicle registration certificate","Driving license","Both A and B","Neither A nor B"],"answer":2},{"id":169,"category":"Vehicle Act & Rules","question":"By when must private vehicle owners pay the vehicle tax?","options":["Within 3 months after the legally set deadline","End of Chaitra (mid-April)","End of Ashoj (mid-October)","End of Mangsir (mid-December)"],"answer":0},{"id":170,"category":"Vehicle Act & Rules","question":"Who is designated as the chairperson of the driving license examination committee?","options":["Traffic Chief","Chief of Department of Transport Management","Chief of Transport Management Office","Head of Driving Training Center"],"answer":2},{"id":171,"category":"Vehicle Act & Rules","question":"Where should one go to install an embossed number plate on their vehicle?","options":["Traffic Police Office","Concerned Transport Management Office","Ministry of Physical Infrastructure and Transport","District Administration Office"],"answer":1},{"id":172,"category":"Vehicle Act & Rules","question":"Who does the work of inspection of vehicles running inter- province or within a province?","options":["Vehicle Testing Office","Transport Management Office","Traffic Police","Both A and B"],"answer":3},{"id":173,"category":"Vehicle Act & Rules","question":"What is the revenue fee for obtaining a motorcycle driving license?","options":["Rs. 700","Rs. 1,000","Rs. 1,500","Rs. 2,000"],"answer":2},{"id":174,"category":"Vehicle Act & Rules","question":"What is the format of the embossed number plate installed at the rear of a private motorcycle?","options":["Letters on a white plate","Black letters and numbers on a white plate","Black letters and numbers on a yellow plate","Letters on a yellow plate"],"answer":1},{"id":175,"category":"Vehicle Act & Rules","question":"What type of vehicle is represented by a blue number plate?","options":["Diplomatic vehicle","Government vehicle","Private vehicle","Institutional vehicle"],"answer":0},{"id":176,"category":"Vehicle Act & Rules","question":"What is third-party insurance?","options":["Insurance for passengers","Insurance for pedestrians","Insurance for the driver","Insurance for the co-driver"],"answer":1},{"id":177,"category":"Vehicle Act & Rules","question":"According to the Vehicle and Transport Management Act, 2049 and Rules, 2054, what kind of vehicle transfer of ownership cannot be done??","options":["Damaged due to an accident","Condition where both engine and chassis are broken and useless","Vehicle regarding whose ownership right a lawsuit is filed and the final settlement of the lawsuit has not been reached","All of the above"],"answer":3},{"id":178,"category":"Vehicle Act & Rules","question":"From whom must approval be taken to change basic vehicle parts?","options":["Head of Transport Management Office","Traffic Police","Chief District Officer","None of the above"],"answer":3},{"id":179,"category":"Vehicle Act & Rules","question":"If a vehicle owner's permanent address changes, within how much time must they inform the Transport Management Office?","options":["1 year","1 month","5 months","2 years"],"answer":1},{"id":180,"category":"Vehicle Act & Rules","question":"What alterations to a vehicle require prior approval from the authorized officer?","options":["Engine and structure","Chassis","Color and seat number","All of the above"],"answer":3},{"id":181,"category":"Vehicle Act & Rules","question":"What is the consequence of driving without a driver’s license?","options":["Fine from Rs. 500 to Rs. 2,000","Fine from Rs. 200 to Rs. 800","One-month imprisonment","Six-month imprisonment"],"answer":0},{"id":182,"category":"Vehicle Act & Rules","question":"A person unable to distinguish which color is ineligible for driving license?","options":["Red","Green","Yellow","All of the above"],"answer":3},{"id":183,"category":"Vehicle Act & Rules","question":"What should one not do without having a driving license?","options":["Drive a vehicle in road","Sit in a vehicle","Purchase a vehicle","All of the above"],"answer":0},{"id":184,"category":"Vehicle Act & Rules","question":"What information must be included while applying online for a driving license?","options":["Date of birth","Mobile number","Both A and B","None of the above"],"answer":2},{"id":185,"category":"Vehicle Act & Rules","question":"Which citizens are guaranteed reserved seats in long- distance passenger vehicles?","options":["Senior citizens","Women","Both A and B","None of the above"],"answer":2},{"id":186,"category":"Vehicle Act & Rules","question":"Where is the pollution check of electric vehicles done?","options":["Traffic Headquarters","Department of Transport Management","Ministry of Physical Infrastructure and Transport","Nowhere"],"answer":3},{"id":187,"category":"Vehicle Act & Rules","question":"Can a vehicle registered for one purpose be used for another purpose?","options":["Yes, if needed","No, it is not legally permitted","Yes, by paying higher tax","None of the above"],"answer":1},{"id":188,"category":"Vehicle Act & Rules","question":"Under what circumstances can a duplicate driving license be obtained?","options":["If lost","If torn","If unreadable","All of the above"],"answer":3},{"id":189,"category":"Vehicle Act & Rules","question":"Who is responsible for ensuring a disciplined license examination?","options":["Transport Management Office","The examinee","Traffic Police","All of the above"],"answer":3},{"id":190,"category":"Vehicle Act & Rules","question":"What is the maximum period for renewal after a driving license expires?","options":["1 year","2 years","3 years","5 years"],"answer":3},{"id":191,"category":"Vehicle Act & Rules","question":"Which documents must be presented when requested by the traffic police?","options":["Bluebook and License","Citizenship Certificate","Identification Card","All of the above"],"answer":0},{"id":192,"category":"Vehicle Act & Rules","question":"Which of the following is correct regarding your driving license?","options":["It should not be renewed on time","It should not be used by someone else","It should not be carried while driving","All of the above"],"answer":1},{"id":193,"category":"Vehicle Act & Rules","question":"Under which of the following conditions can traffic police take action?","options":["Illegible number plate","Driving without paying vehicle tax","Driving without carrying a driver’s license","All of the above"],"answer":3},{"id":194,"category":"Vehicle Act & Rules","question":"Under which Act are the provisions regarding driving licenses made?","options":["Motor Vehicle and Transport Management Act, 2049 B.S.","Driver’s License Act","Transport Management Act","Traffic Act"],"answer":0},{"id":195,"category":"Vehicle Act & Rules","question":"What is a \"skid mark\"?","options":["Mark from emergency braking","Yellow road marking","White road marking","All of the above"],"answer":0},{"id":196,"category":"Vehicle Act & Rules","question":"What is the term for transferring a vehicle from one Transport Management Office to another?","options":["Regionalization","Transfer Registration","Re-registration","Registration from another zone"],"answer":1},{"id":197,"category":"Vehicle Act & Rules","question":"Who is responsible for adhering to the Public Transport Code of Conduct, 2067?","options":["Driver","Conductor","Passenger","All of the above"],"answer":3},{"id":198,"category":"Vehicle Act & Rules","question":"What is the fee to obtain a duplicate driving license?","options":["Rs. 100","Rs. 200","Rs. 500","Rs. 1,000"],"answer":2},{"id":199,"category":"Vehicle Act & Rules","question":"Where is the driving license issued by the Transport Management Office valid?","options":["Only within the concerned province","Only within the local level","Throughout Nepal","In any country in the world"],"answer":2},{"id":200,"category":"Vehicle Act & Rules","question":"According to the Driving License Examination Guidelines, 2077 B.S., how many questions are asked in the written exam?","options":["15 questions","20 questions","25 questions","30 questions"],"answer":2},{"id":201,"category":"Vehicle Act & Rules","question":"Under which level of government does the Vehicle Fitness Testing Center (VFTC) operate?","options":["Federal Government","Provincial Government","Local Government","None of the above"],"answer":0},{"id":202,"category":"Vehicle Act & Rules","question":"On which side of the road is driving done in Nepal?","options":["Right side","Left side","Either side","All of the above"],"answer":1},{"id":203,"category":"Vehicle Act & Rules","question":"What qualifications are required to obtain a driving license?","options":["Not color blind","Minimum required age","Not suffering from epilepsy","All of the above"],"answer":3},{"id":204,"category":"Vehicle Act & Rules","question":"What should be done if a driving license is lost?","options":["Notify the Transport Management Office and apply for a duplicate","Contact the Department of Transport Management","Get a duplicate from the Traffic Police Office","Get a duplicate from the District Administration Office"],"answer":0},{"id":205,"category":"Vehicle Act & Rules","question":"Who has the authority to determine vehicle speed limits on the roads?","options":["Department of Transport Management","Traffic Police","District Administration Office","Road Department"],"answer":0},{"id":206,"category":"Vehicle Act & Rules","question":"What is the punishment for operating a vehicle with a number plate different from the one on the registration certificate?","options":["Imprisonment up to 6 months","Imprisonment up to 3 months or fine up to Rs. 5,000","Vehicle seizure","Imprisonment up to 6 months or fine up to Rs. 15,000 and vehicle seizure"],"answer":3},{"id":207,"category":"Vehicle Act & Rules","question":"What documents are required for a foreign national with a residential visa to obtain a Nepali driving license?","options":["Letter from employing organization","Copy of passport","Copy of visa","All of the above"],"answer":3},{"id":208,"category":"Vehicle Act & Rules","question":"What information is included in a vehicle registration certificate (Bluebook)?","options":["Name and surname of the vehicle owner","Address of the vehicle owner","Vehicle registration number","All of the above"],"answer":3},{"id":209,"category":"Vehicle Act & Rules","question":"According to the Motor Vehicle and Transport Management Act, what is meant by \"public place\"?","options":["Bridge","Road","Footpath","All of the above"],"answer":3},{"id":210,"category":"Vehicle Act & Rules","question":"According to the Driving License Examination Guidelines, 2077 B.S., what type of vehicle should be used in the practical exam for motorcycle, scooter, or moped?","options":["Unregistered vehicle","Vehicle with an updated registration certificate(Bluebook)","Vehicle with engine capacity above 250 cc","None of the above"],"answer":1},{"id":211,"category":"Vehicle Act & Rules","question":"For how long can a driving license be suspended?","options":["6 months","9 months","1 year","2 years"],"answer":0},{"id":212,"category":"Vehicle Act & Rules","question":"What is the insurance called that compensates in case a pedestrian dies after being hit by a vehicle?","options":["First-party","Second-party","Third-party","Fourth-party"],"answer":2},{"id":213,"category":"Vehicle Act & Rules","question":"Who has the authority to suspend a vehicle’s registration?","options":["Traffic Office","District Court","Transport Management Office","Police Office"],"answer":2},{"id":214,"category":"Vehicle Act & Rules","question":"In the practical exam for motorcycles, scooters, and mopeds, under what conditions can a candidate be declared failed while completing the figure-eight course?","options":["If the marked line is touched more than once","If the vehicle’s tire goes outside the marked line","If the foot touches the ground more than once","All of the above"],"answer":3},{"id":215,"category":"Vehicle Act & Rules","question":"According to the Driving License Examination Operating Guidelines, 2077 B.S., how many marks must be obtained to pass the written exam for motorcycles and scooters?","options":["50 marks","80 marks","70 marks","60 marks"],"answer":3},{"id":216,"category":"Vehicle Act & Rules","question":"According to the Driving License Examination Operating Guidelines, 2077 B.S., how many marks must be obtained to pass the practical exam for motorcycles, scooters, and cars?","options":["50 marks","30 marks","80 marks","70 marks"],"answer":3},{"id":217,"category":"Vehicle Act & Rules","question":"In the practical exam for motorcycles and scooters, how many marks are deducted for touching the marked line once during the figure-eight section?","options":["10 marks","15 marks","5 marks","20 marks"],"answer":2},{"id":218,"category":"Vehicle Act & Rules","question":"According to the Motor Vehicle and Transport Management Act, 2049 B.S., what type of test must be passed to validate a foreign-issued driver’s license in Nepal?","options":["Written","Oral","Practical","No test is required"],"answer":3},{"id":219,"category":"Vehicle Act & Rules","question":"What happens if a candidate touches the marked line during a U-turn in the motorcycle, scooter, and moped practical exam?","options":["10 marks are deducted","15 marks are deducted","20 marks are deducted","Candidate is declared failed"],"answer":3},{"id":220,"category":"Vehicle Act & Rules","question":"Under what conditions can a candidate be declared failed while crossing the uphill (ramp) section in the practical exam for motorcycles, scooters, and mopeds?","options":["If the vehicle is stopped beyond the marked line or moved forward without stopping at the marked line","If the vehicle is stopped beyond the marked line or moved forward without stopping while descending after crossing the ramp","If the engine stalls more than once","All of the above"],"answer":3},{"id":221,"category":"Technical & Mechanical","question":"From where does smoke exit a vehicle?","options":["Silencer","Engine","Gear","Axle"],"answer":0},{"id":222,"category":"Technical & Mechanical","question":"Which device is used to detect the speed of a moving vehicle on the road?","options":["Radar gun/LIDAR gun","Race gun","Thermal gun","Axle"],"answer":0},{"id":223,"category":"Technical & Mechanical","question":"In a petrol-run motorcycle, which wheel does the foot brake operate?","options":["Front wheel","Rear wheel","All wheels","No foot brake"],"answer":1},{"id":224,"category":"Technical & Mechanical","question":"What is the fuel used in a vehicle’s brake called?","options":["Engine oil","Brake oil","Gear oil","2T oil"],"answer":1},{"id":225,"category":"Technical & Mechanical","question":"Which of the following vehicles has only one headlight?","options":["Truck","Motorcycle","Both","Neither"],"answer":1},{"id":226,"category":"Technical & Mechanical","question":"What is the name of the instrument used to measure battery density?","options":["Lactometer","Speedometer","Hydrometer","Nanometer"],"answer":2},{"id":227,"category":"Technical & Mechanical","question":"When is the parking light turned on?","options":["While driving at speed","During U-turn","When parking","While turning right"],"answer":2},{"id":228,"category":"Technical & Mechanical","question":"Which wheel of a vehicle generally needs more air pressure?","options":["Front","Rear","All","Right or left side"],"answer":1},{"id":229,"category":"Technical & Mechanical","question":"What things should be kept in mind when riding a motorcycle/scooter in bad weather?","options":["Increase speed","Ride the vehicle with control, taking caution in the use of brakes or gear","There is no rule","Overtake"],"answer":1},{"id":230,"category":"Technical & Mechanical","question":"What is the function of a speedometer?","options":["Measures speed","Measures temperature","Measures fuel","All of the above"],"answer":0},{"id":231,"category":"Technical & Mechanical","question":"In which gear should a motorcycle be started?","options":["Gear One","Gear Two","Neutral","Any gear"],"answer":2},{"id":232,"category":"Technical & Mechanical","question":"What types of brakes are found in vehicles?","options":["Hand brake","Foot brake","Both A and B","Light brake"],"answer":2},{"id":233,"category":"Technical & Mechanical","question":"What is most important for two-wheelers?","options":["Grease","Mobil oil","Fuel","All of the above"],"answer":3},{"id":234,"category":"Technical & Mechanical","question":"Which of the following controls the speed of a motorcycle?","options":["Gear","Clutch and brake","Accelerator","All of the above"],"answer":3},{"id":235,"category":"Technical & Mechanical","question":"What is the average maintenance/servicing period of a motorcycle/scooter?","options":["500km - 1000km/ 1 month","1000km - 4000km/ 2 months-4 months","5000km - 10000km/ 1 year","Whenever one feels like it"],"answer":1},{"id":236,"category":"Technical & Mechanical","question":"What are the two main devices that increase vehicle speed?","options":["Brake and accelerator","Accelerator and handle","Gear and accelerator","Fan belt and accelerator"],"answer":2},{"id":237,"category":"Technical & Mechanical","question":"What is the typical voltage of a motorcycle battery?","options":["18 volts","12 volts","15 volts","All of above"],"answer":1},{"id":238,"category":"Technical & Mechanical","question":"What is not found in a tubeless tire?","options":["Air","Tube","Rubber","Air valve"],"answer":1},{"id":239,"category":"Technical & Mechanical","question":"What powers the horn?","options":["Electricity","Fuel","Both A and B","Neither"],"answer":0},{"id":240,"category":"Technical & Mechanical","question":"What is the function of brakes?","options":["To stop the vehicle","To increase speed","To reverse the vehicle","To turn the vehicle"],"answer":0},{"id":241,"category":"Technical & Mechanical","question":"What is the function of a dynamo?","options":["Supplies current to the engine","Charges the battery","Cools radiator water","None of the above"],"answer":1},{"id":242,"category":"Technical & Mechanical","question":"What is the device that increases fuel flow in a carburetor called?","options":["Spark plug","Brake","Choke","None of the above"],"answer":2},{"id":243,"category":"Technical & Mechanical","question":"What makes engine parts lubricated?","options":["Petrol","Diesel","Mobil oil","Water"],"answer":2},{"id":244,"category":"Technical & Mechanical","question":"Where does the accelerator function in a vehicle?","options":["On the chassis","On the steering","On the brakes","On the engine"],"answer":3},{"id":245,"category":"Technical & Mechanical","question":"In which gear does a vehicle have the highest pulling power?","options":["First","Second","Third","Fourth"],"answer":0},{"id":246,"category":"Technical & Mechanical","question":"What is the water used in batteries called?","options":["Mineral water","Drinking water","Distilled water","All of the above"],"answer":2},{"id":247,"category":"Technical & Mechanical","question":"What does a spark plug do in an engine?","options":["Heats the engine","Produces a spark","Strengthens the engine","Reduces fuel consumption"],"answer":1},{"id":248,"category":"Technical & Mechanical","question":"What does a speedometer do?","options":["Measures fuel level","Measures engine temperature","Measures vehicle weight","Measures vehicle speed"],"answer":3},{"id":249,"category":"Technical & Mechanical","question":"What is the clutch used for?","options":["To apply brakes","To change gear","To stop the vehicle","To increase fuel"],"answer":2},{"id":250,"category":"Technical & Mechanical","question":"Which of the following is a function of a workshop?","options":["Repairing damaged vehicles","Vehicle finishing","Building vehicle bodies","All of the above"],"answer":3},{"id":251,"category":"Technical & Mechanical","question":"What is the function of a dipstick?","options":["Checks engine oil level","Checks water level","Adjusts oil level","None of the above"],"answer":0},{"id":252,"category":"Technical & Mechanical","question":"What is the main source of electricity in a vehicle?","options":["Accelerator","Fuel","Battery","Engine"],"answer":2},{"id":253,"category":"Technical & Mechanical","question":"Which of the following cannot power a vehicle?","options":["Diesel","Petrol","Distilled water","CNG"],"answer":2},{"id":254,"category":"Technical & Mechanical","question":"Generally, which wheel of a motorcycle has the handbrake?","options":["Front","Rear","Both","Neither"],"answer":0},{"id":255,"category":"Technical & Mechanical","question":"What does the fuel meter indicate?","options":["Fuel level","Water level","Mobil oil level","All of the above"],"answer":0},{"id":256,"category":"Technical & Mechanical","question":"What does the oil pressure gauge indicate?","options":["Fuel status","Mobil oil status","Water status","None of the above"],"answer":1},{"id":257,"category":"Technical & Mechanical","question":"Which gear is used to reverse a petrol motorcycle?","options":["Reverse gear","First gear","Second gear","Neutral"],"answer":3},{"id":258,"category":"Technical & Mechanical","question":"How can engine life be extended?","options":["Keep vehicle unused","Keep fuel filled","Drive at high speeds","Regular servicing"],"answer":3},{"id":259,"category":"Technical & Mechanical","question":"What does \"CC\" in vehicles refer to?","options":["Engine cylinder capacity","Brake capacity","Gearbox capacity","All of the above"],"answer":0},{"id":260,"category":"Technical & Mechanical","question":"What is the function of the “Engine Kill Switch”?","options":["To turn on the light","To shut off the engine immediately","To turn the tire","To heat the engine"],"answer":1},{"id":261,"category":"Technical & Mechanical","question":"If the engine block of a petrol motorcycle breaks, what should you do?","options":["Replace it independently","Replace it with prior approval from Transport Office","Use an old engine block","Go to the market immediately and replace it"],"answer":1},{"id":262,"category":"Technical & Mechanical","question":"If a petrol motorcycle/scooter emits black smoke on starting, what should you do?","options":["Block the silencer pipe","Remove the silencer pipe","Take it to a workshop for repair","Add fuel"],"answer":2},{"id":263,"category":"Technical & Mechanical","question":"Where does an electric vehicle generate power from?","options":["Engine","Generator","Motor","Petrol"],"answer":2},{"id":264,"category":"Technical & Mechanical","question":"What should a driver do if a vehicle has mechanical issues?","options":["Repair it","Report to the nearest police office","Inform the owner or manager","Contact Transport Management Office"],"answer":0},{"id":265,"category":"Technical & Mechanical","question":"Why is engine oil used in vehicles?","options":["To reduce fuel consumption","To ease engine operation","To reduce smoke emission","All of the above"],"answer":1},{"id":266,"category":"Technical & Mechanical","question":"What must be done to check the quantity and quality of engine oil?","options":["Keep the vehicle stable and in a cold condition","Take out the dipstick (Dipstick)","Clean it, reinsert, and check the oil level","All of the above"],"answer":3},{"id":267,"category":"Technical & Mechanical","question":"How do you check if the vehicle’s battery is charged and the connections are proper?","options":["Turn the ignition (Key Start) to test","Check the headlight or lights","Use a multimeter to measure battery voltage","All of the above"],"answer":3},{"id":268,"category":"Technical & Mechanical","question":"Why is there no gear in a scooter?","options":["Because it is a small vehicle","Because it has Automatic transmission","Because it has Manul Transmission","All of the above"],"answer":1},{"id":269,"category":"Technical & Mechanical","question":"What is the color of smoke emitted from a well- conditioned vehicle?","options":["Black","Red","Light Blue","Dark Green"],"answer":2},{"id":270,"category":"Technical & Mechanical","question":"What should be done if gear oil starts leaking drop by drop from the gearbox?","options":["Keep driving while adding oil occasionally","Repair it","Continue driving until it makes noise","Continue driving until it heats up"],"answer":1},{"id":271,"category":"Technical & Mechanical","question":"What kind of mobil should be used in vehicles operated in very cold regions?","options":["One that doesn’t freeze in cold","Thick oil","Any type of oil","None of the above"],"answer":0},{"id":272,"category":"Technical & Mechanical","question":"How is the volume of a fuel engine measured?","options":["Cubic centimeters (cc)","Cubic meters","Centimeters","Square meters"],"answer":0},{"id":273,"category":"Technical & Mechanical","question":"When does the reverse light of a vehicle turn on?","options":["While braking","While pressing the clutch","While changing gears","While reversing the vehicle"],"answer":3},{"id":274,"category":"Technical & Mechanical","question":"Which part does not function properly if a motorcycle’s wheel is submerged in water?","options":["Light","Clutch","Foot brake","Hand brake"],"answer":2},{"id":275,"category":"Technical & Mechanical","question":"What engine is referred to as a compression ignition engine?","options":["Electric","Motor","Diesel","All of the above"],"answer":2},{"id":276,"category":"Technical & Mechanical","question":"What pulls fuel from the fuel tank to supply it to the carburetor?","options":["A.C. pump","Choke","Compressor","All of the above"],"answer":0},{"id":277,"category":"Technical & Mechanical","question":"In a vehicle, what does \"cc\" represent?","options":["Cylinder capacity","Brake capacity","Gearbox capacity","None of the above"],"answer":0},{"id":278,"category":"Technical & Mechanical","question":"If a vehicle’s tire wears on only one side, what is likely the issue?","options":["Poor tire quality","Driving at high speed","Wheel misalignment","All of the above"],"answer":2},{"id":279,"category":"Technical & Mechanical","question":"How do you increase the speed of a motorcycle?","options":["accilarate the accelerator","Add more fuel","Hold the clutch","All of the above"],"answer":0},{"id":280,"category":"Technical & Mechanical","question":"How is the battery charged in a vehicle with a fuel engine?","options":["From the engine","From the fuel","From the vehicle’s dynamo","None of the above"],"answer":2},{"id":281,"category":"Technical & Mechanical","question":"What should you check if the foot brake suddenly becomes weak?","options":["Brake pads of the wheels","Brake oil level","Master cylinder","All of the above"],"answer":3},{"id":282,"category":"Technical & Mechanical","question":"Which of the following vehicles does not emit smoke?","options":["LPG vehicle","CNG vehicle","Petrol vehicle","Electric vehicle"],"answer":3},{"id":283,"category":"Technical & Mechanical","question":"Why is gear shifting necessary?","options":["Only to decrease speed","Only to increase speed","To blow the horn","To increase and decrease speed"],"answer":3},{"id":284,"category":"Technical & Mechanical","question":"Where do brakes work?","options":["In the engine","In the steering","In the wheels","In the gearbox"],"answer":2},{"id":285,"category":"Technical & Mechanical","question":"What are possible causes for a running engine to stop suddenly?","options":["Lack of fuel flow in the engine","No firing","A broken engine part","All of the above"],"answer":3},{"id":286,"category":"Technical & Mechanical","question":"What is the main work of a motor controller (Controller)?","options":["To apply brakes","To charge the battery","To control the speed and torque of the motor","To turn on the headlight"],"answer":1},{"id":287,"category":"Technical & Mechanical","question":"What is inside the piston?","options":["Inside the battery","Inside the cylinder","Inside the wheel","Inside the dynamo"],"answer":1},{"id":288,"category":"Technical & Mechanical","question":"What should you do if a motorcycle’s accelerator gets stuck?","options":["Press the clutch and gradually brake while shifting down gears","Immediately apply the front brake","Immediately apply the rear brake","Apply both brakes at once"],"answer":0},{"id":289,"category":"Technical & Mechanical","question":"How is the front brake of a two-wheeler controlled?","options":["With the right hand","With the left hand","With the right foot","With the left foot"],"answer":0},{"id":290,"category":"Technical & Mechanical","question":"What kind of brake system does a motorcycle have?","options":["Mechanical","Air brake","Mixed","None of the above"],"answer":0},{"id":291,"category":"Technical & Mechanical","question":"How can a vehicle’s battery be protected?","options":["Protect from oil and grease","Avoid pressing self-start frequently","Avoid unnecessary use of horn","All of the above"],"answer":3},{"id":292,"category":"Technical & Mechanical","question":"What type of electricity does a dynamo produce?","options":["AC","DC","Both A and B","Non of the above"],"answer":1},{"id":293,"category":"Technical & Mechanical","question":"Where is the brake light located on a motorcycle or scooter?","options":["Front","Rear","Right","Left"],"answer":1},{"id":294,"category":"Technical & Mechanical","question":"When is a jumper cable used?","options":["To start a vehicle with a dead battery","To tow a vehicle","To lift a vehicle","All of the above"],"answer":0},{"id":295,"category":"Technical & Mechanical","question":"What happens if you twist the accelerator too many times while starting the engine?","options":["Starts quickly","Fuel overflow may occur","Petrol will stop","All of the above"],"answer":1},{"id":296,"category":"Technical & Mechanical","question":"What is present in the acid inside the battery?","options":["Electrolyte","Mobil oil","Petrol","Grease oil"],"answer":0},{"id":297,"category":"Technical & Mechanical","question":"What is Regenerative braking?","options":["The brake produces heat","Returning energy back to the battery when braking","Not applying brakes","Stopping the tire"],"answer":1},{"id":298,"category":"Technical & Mechanical","question":"When is the warning (Hazard) light turned on?","options":["In emergencies","At any time","When in a hurry","All of the above"],"answer":0},{"id":299,"category":"Technical & Mechanical","question":"Who is the emergency light intended to alert?","options":["Pedestrians","Vehicle drivers","Police","All of the above"],"answer":3},{"id":300,"category":"Technical & Mechanical","question":"If a dynamo produces excessive electricity, what controls it?","options":["Voltage regulator","Piston","Headlight","Accelerator"],"answer":0},{"id":301,"category":"Environment & Pollution","question":"Among the following, which type of vehicle does not require a pollution check?","options":["Diesel-powered vehicle","Petrol-powered vehicle","Electric vehicle","All of the above"],"answer":2},{"id":302,"category":"Environment & Pollution","question":"Which of the following is the regulatory body for vehicle pollution?","options":["Transport Management Office","Traffic Police","Vehicle Fitness Test Center (VFTC)","All of the above"],"answer":3},{"id":303,"category":"Environment & Pollution","question":"Between two-stroke and four-stroke engine vehicles, which causes more pollution?","options":["Two-stroke","Four-stroke","Both (A) and (B)","None of them"],"answer":0},{"id":304,"category":"Environment & Pollution","question":"What types of pollution are caused by vehicles?","options":["Noise pollution","Air pollution","Both A and B","None of the above"],"answer":2},{"id":305,"category":"Environment & Pollution","question":"Which engine causes the least amount of pollution?","options":["Diesel engine","Petrol engine","Electric engine","Both B and C"],"answer":2},{"id":306,"category":"Environment & Pollution","question":"Which part of a vehicle affects the amount of pollution it produces?","options":["Brakes","Gearbox","Fuel","Engine condition"],"answer":3},{"id":307,"category":"Environment & Pollution","question":"What pollution standard is currently implemented in Nepal?","options":["Nepal Vehicle Emission Standard 2056 B.S.","Nepal Vehicle Emission Guidelines, 2069 B.S.","Vehicle Emission Standard 2072 B.S.",") Nepal Vehicle Emission Standard, 2082 B.S."],"answer":3},{"id":308,"category":"Environment & Pollution","question":"What color smoke is emitted from a poorly maintained motorcycle?","options":["Blue","Black","White","Green"],"answer":1},{"id":309,"category":"Environment & Pollution","question":"What is the function of a catalytic converter?","options":["Filters oil","Processes smoke","Increases engine capacity","All of the above"],"answer":1},{"id":310,"category":"Environment & Pollution","question":"What is the function of a fuse (Fuse)?","options":["To increase speed","To provide protection from excess current","To apply brakes","To turn on the headlight"],"answer":0},{"id":311,"category":"Environment & Pollution","question":"Which parts do not affect vehicle pollution?","options":["Tires","Gear","Brakes","All of the above"],"answer":3},{"id":312,"category":"Environment & Pollution","question":"What color is the vehicle pollution test pass sticker?","options":["Blue","White","Yellow","Green"],"answer":3},{"id":313,"category":"Environment & Pollution","question":"What type of pollution is caused by vehicle smoke?","options":["Water pollution","Noise pollution","Air pollution","All of the above"],"answer":2},{"id":314,"category":"Environment & Pollution","question":"Among the following, the smoke emitted from which vehicle has a higher amount of carbon particles?","options":["Diesel-powered","Petrol-powered","LPG","CNG"],"answer":0},{"id":315,"category":"Environment & Pollution","question":"What diseases are caused by air pollution?","options":["Respiratory diseases","Skin diseases","Lungs related cancer","All of the above"],"answer":3},{"id":316,"category":"Environment & Pollution","question":"What problem can occur when wiring is bad?","options":["Speed increases","Short circuit","Good brake","No effect"],"answer":1},{"id":317,"category":"Environment & Pollution","question":"Which is an environmentally friendly vehicle?","options":["Bicycle","Electric scooter","Electric bus","All of the above"],"answer":3},{"id":318,"category":"Environment & Pollution","question":"What does the \"Polluters Pay System\" mean?","options":["Additional tax for polluters","Tax on the public","Additional tax on vehicle manufacturers","All of the above"],"answer":0},{"id":319,"category":"Environment & Pollution","question":"How can you ensure your vehicle does not cause pollution?","options":["Regular servicing","Regularly check tire pressure","Only drive when the fuel tank is full","All of the above"],"answer":0},{"id":320,"category":"Environment & Pollution","question":"How does your vehicle create noise pollution?","options":["By excessive lighting","By overusing the horn","Driving at high speeds","Driving in crowded areas"],"answer":1},{"id":321,"category":"Environment & Pollution","question":"In the case of two-wheeled vehicles, what Euro level of vehicle emission standards has Nepal currently adopted?","options":["EURO-2","EURO-3","EURO-5","EURO-6"],"answer":3},{"id":322,"category":"Environment & Pollution","question":"Where can you take your vehicle for pollution testing?","options":["Vehicle Testing Center","Transport Management Office","Transport Service Office","All of the above"],"answer":3},{"id":323,"category":"Environment & Pollution","question":"Which of the following is considered a green vehicle?","options":["Electric vehicle","Petrol vehicle","Diesel vehicle","All of the above"],"answer":0},{"id":324,"category":"Environment & Pollution","question":"In which locations has the vehicle emission standard been implemented?","options":["Kathmandu Valley","Bagmati Province","Lumbini Province","All over Nepal"],"answer":3},{"id":325,"category":"Environment & Pollution","question":"What machine is used to test pollution from petrol vehicles?","options":["Smoke meter","Exhaust gas analyzer","Pollution meter","Diesel meter"],"answer":1},{"id":326,"category":"Environment & Pollution","question":"What should be done to prevent environmental pollution?","options":["Plant trees","Use electric vehicles","Avoid vehicles that make excessive noise","All of the above"],"answer":3},{"id":327,"category":"Environment & Pollution","question":"What are the sources of noise pollution in urban areas?","options":["Vehicle noise","Unnecessary honking","Factories","All of the above"],"answer":3},{"id":328,"category":"Environment & Pollution","question":"What are the health effects of noise pollution?","options":["Increases high blood pressure","Causes hearing loss","Causes insomnia","All of the above"],"answer":3},{"id":329,"category":"Environment & Pollution","question":"What is the unit for measuring noise pollution?","options":["PSI","Decibel","Bar","Pascal"],"answer":1},{"id":330,"category":"Environment & Pollution","question":"How can vehicle pollution be reduced?","options":["Regular servicing","Maintaining engine in good condition","Reduce vehicle usage","All of the above"],"answer":3},{"id":331,"category":"Accident Awareness","question":"From a safety perspective, when is it considered not good to travel?","options":["During heavy rainfall","During heavy snowfall","During thick fog","All of the above"],"answer":3},{"id":332,"category":"Accident Awareness","question":"What should be done upon witnessing an accident?","options":["Take the injured to a hospital","Inform the victim’s family","Notify the nearest police","All of the above"],"answer":3},{"id":333,"category":"Accident Awareness","question":"On a one-way road, if you suddenly change lanes, which vehicle are you likely to collide with?","options":["One coming from the front","One coming from the right","One coming from the left","One coming from behind"],"answer":3},{"id":334,"category":"Accident Awareness","question":"What happens when a vehicle is driven at high speed?","options":["Driving skills improve","Destination is reached faster","Risk of accident increases","The vehicle doesn’t age"],"answer":2},{"id":335,"category":"Accident Awareness","question":"What is the main cause of nighttime accidents?","options":["Due to low visibility","Due to more vehicles on the road","Because passengers consume alcohol","None of the above"],"answer":0},{"id":336,"category":"Accident Awareness","question":"What are the causes of road accidents?","options":["Driver's negligence","Road conditions","Mechanical failure","All of the above"],"answer":3},{"id":337,"category":"Accident Awareness","question":"What is meant by road markings?","options":["Traffic signals","Lane lines","Zebra crossings","Both B and C"],"answer":3},{"id":338,"category":"Accident Awareness","question":"What does third-party insurance cover in the event of an accident?","options":["Death of third-party","Disability of third-party","Property damage of third-party","All of the above"],"answer":3},{"id":339,"category":"Accident Awareness","question":"How much compensation is provided as funeral expenses to the family of a deceased person in an road accident?","options":["Up to Rs. 25,000","Up to Rs. 50,000","Up to Rs. 75,000","Up to Rs. 100,000"],"answer":1},{"id":340,"category":"Accident Awareness","question":"Why is a helmet necessary?","options":["To evade the traffic's eyes","Head protection in case of an accident","Nothing happens","All of the above"],"answer":1},{"id":341,"category":"Accident Awareness","question":"Who is responsible for ensuring compensation to the victims of a road accident?","options":["Department of Transport Management","Chief District Officer","Traffic Police","Transport Office"],"answer":1},{"id":342,"category":"Accident Awareness","question":"Which is the most unsafe vehicle in terms of accidents?","options":["Jeep","Truck","Bus","Motorcycle/Scooter"],"answer":3},{"id":343,"category":"Accident Awareness","question":"What should be done first for an injured person in an accident?","options":["Record a video","Give first aid","Run away","Do nothing"],"answer":1},{"id":344,"category":"Accident Awareness","question":"When walking on a road without a footpath, which edge of the road should pedestrians walk from?","options":["From the footpath","From the left","From the right","None of them"],"answer":2},{"id":345,"category":"Accident Awareness","question":"What should be considered when changing lanes on a one- way road?","options":["Use indicators","Use mirrors","Estimate the distance of the vehicle ahead","All of the above"],"answer":3},{"id":346,"category":"Accident Awareness","question":"Road designated for the operation of public vehicles:","options":["Service Track","Main Track","Exclusive Bus Lane","All of the above"],"answer":0},{"id":347,"category":"Accident Awareness","question":"Who is responsible for ensuring road safety and reducing accidents?","options":["Vehicle driver","Pedestrians","Traffic police","All of the above"],"answer":3},{"id":348,"category":"Accident Awareness","question":"What is the immediate medical service at the accident site called?","options":["First aid","Preliminary treatment","Home remedy","Local treatment"],"answer":0},{"id":349,"category":"Accident Awareness","question":"What is the first aid kit kept with the driver called?","options":["First aid box","Primary box","Health care box","Secondary box"],"answer":0},{"id":350,"category":"Accident Awareness","question":"Why is first aid given?","options":["To prevent future accidents","To prevent other diseases","To prevent worsening of the injured person’s condition","All of the above"],"answer":2},{"id":351,"category":"Accident Awareness","question":"How should you signal to overtake the vehicle in front?","options":["Flash headlights","Blow horn","Both A and B","None of the above"],"answer":2},{"id":352,"category":"Accident Awareness","question":"For how long should artificial oxygen be given to an injured person who has become unconscious in an accident?","options":["For up to 2 hours","For up to 3 hours","Until consciousness returns","As long as needed"],"answer":2},{"id":353,"category":"Accident Awareness","question":"If the injured person vomits, how should they be positioned?","options":["Lying flat on back","Face down","Any position is fine","to turn the a lateral position"],"answer":3},{"id":354,"category":"Accident Awareness","question":"What should be considered while driving?","options":["Mechanical condition of vehicle","Road condition","Traffic on the road","All of the above"],"answer":3},{"id":355,"category":"Accident Awareness","question":"What causes road accidents?","options":["Lack of awareness of traffic rules among vehicle drivers, pedestrians, and road users","Driving in haste or racing","Sudden mechanical failure","All of the above"],"answer":3},{"id":356,"category":"Accident Awareness","question":"Who holds the main responsibility for safe driving?","options":["Passenger","Road","Driver","Traffic lights"],"answer":2},{"id":357,"category":"Accident Awareness","question":"What is considered negligence that causes accidents?","options":["Alcohol consumption while driving","Over speeding","Sudden lane changing","All of the above"],"answer":3},{"id":358,"category":"Accident Awareness","question":"What are unforeseen events that can cause accidents?","options":["Brake failure","Landslides","Driver losing consciousness","All of the above"],"answer":3},{"id":359,"category":"Accident Awareness","question":"What is the duty of bystanders at the accident site when police arrive?","options":["Direct the police on what to do","Demand compensation from the police","Block the way of police","Assist the police"],"answer":3},{"id":360,"category":"Accident Awareness","question":"What should you do if an ambulance comes behind your vehicle while driving?","options":["Ignore it","Give way","Speed up","Do nothing"],"answer":1},{"id":361,"category":"Accident Awareness","question":"On what kind of road is there the lowest access and highest speed?","options":["Freeway","Highway","Collector Street","Arterial Road"],"answer":1},{"id":362,"category":"Accident Awareness","question":"What should you do if strong wind suddenly occurs while riding a motorcycle?","options":["Pull over to a safe place","Increase speed","Leave the bike in the middle of the road","All of the above"],"answer":0},{"id":363,"category":"Accident Awareness","question":"What happens when overtaking from the left side?","options":["You reach faster","Risk of accident increases","Nothing much happens","All of the above"],"answer":1},{"id":364,"category":"Accident Awareness","question":"What would you do if you accidentally hit a pedestrian while driving?","options":["Run away","Leave without checking the condition","Assess the condition and arrange for treatment","All of the above"],"answer":2},{"id":365,"category":"Accident Awareness","question":"What do you do if you’re caught in a traffic jam?","options":["Wait patiently","Honk to pressure others","Drive into the opposite lane","Drive on the sidewalk"],"answer":0},{"id":366,"category":"Accident Awareness","question":"To whom are traffic signals intended for?","options":["Drivers","Pedestrians","Both A and B","None of the above"],"answer":2},{"id":367,"category":"Accident Awareness","question":"How should a vehicle be driven over a speed breaker to avoid accidents?","options":["At high speed","Slowly while balancing clutch and accelerator","Press the accelerator hard","All of the above"],"answer":1},{"id":368,"category":"Accident Awareness","question":"What are the mediums for paying traffic fines?","options":["Mobile Wallets","Connect IPS","Rastriya Banijya Bank and Global IME Bank","All of the above"],"answer":3},{"id":369,"category":"Accident Awareness","question":"What should be done if involved in a road accident?","options":["Take initiative for rescue","Check documents","Cry and panic","All of the above"],"answer":0},{"id":370,"category":"Accident Awareness","question":"What should be done first if the battery short-circuits and a fire starts?","options":["Increase speed","Switch off the engine","Run away","Pour water on the fire"],"answer":1},{"id":371,"category":"Accident Awareness","question":"What would you do first if your motorcycle falls on the road?","options":["Call nearby traffic police","Pick up the motorcycle","Sit and wait","Call the police"],"answer":1},{"id":372,"category":"Accident Awareness","question":"What should you do if someone is driving recklessly?","options":["Inform the traffic police","Stop and interrogate","Ignore","Record a video"],"answer":0},{"id":373,"category":"Accident Awareness","question":"What causes a vehicle’s tires to skid?","options":["Slippery surface","Sandy or dusty road","Steep downhill","All of the above"],"answer":3},{"id":374,"category":"Accident Awareness","question":"What would you do if you get a flat tire in the middle of the road?","options":["Stop and check there","Pull over and check","Block traffic","Keep driving"],"answer":1},{"id":375,"category":"Accident Awareness","question":"What is the punishment for allowing someone without a driving license to drive, resulting in a fatal accident?","options":["Life imprisonment","Rs. 50,000 fine","Up to 2 years imprisonment","Rs. 100,000 fine"],"answer":2},{"id":376,"category":"Accident Awareness","question":"What action by passengers after the vehicle stops increases the risk of accidents?","options":["Getting off in a hurry","Walking on the left side of the road","Staying seated in the vehicle","All of the above"],"answer":0},{"id":377,"category":"Accident Awareness","question":"What happens when driving aggressively?","options":["Reach quickly","Beat others","Can cause accidents","All of the above"],"answer":2},{"id":378,"category":"Accident Awareness","question":"What might it mean if a vehicle is driving with its hazard lights on?","options":["Traffic jam","Emergency or accident","Reached destination","Out of fuel"],"answer":1},{"id":379,"category":"Accident Awareness","question":"Who pays compensation if a vehicle without third-party insurance causes damage or death?","options":["The third-party victim","Government of Nepal","Vehicle owner or manager","Insurance company"],"answer":2},{"id":380,"category":"Accident Awareness","question":"Under what situation should you drive with headlights on even during daytime?","options":["In dense fog","During wind","While intoxicated","When tired"],"answer":0},{"id":381,"category":"Accident Awareness","question":"What causes motorcycles to fall more often?","options":["Applying front brake at high speed","Turning right","Using both brakes","All of the above"],"answer":0},{"id":382,"category":"Accident Awareness","question":"When does the entire weight of a vehicle fall on the front wheels?","options":["When suddenly braking at high speed","Driving in high gear","When roads are bad","All of the above"],"answer":0},{"id":383,"category":"Accident Awareness","question":"Should you give food or drink to an accident victim immediately?","options":["Yes, give food","Let them drink water","Do not give food or drink","All of the above"],"answer":2},{"id":384,"category":"Accident Awareness","question":"In densely populated areas, what is the speed limit in km/h?","options":["50 km/h","40 km/h","55 km/h","60 km/h"],"answer":1},{"id":385,"category":"Accident Awareness","question":"What should be done when parking at night to avoid accidents?","options":["Stay stopped","Turn on parking lights","Honk repeatedly","All of the above"],"answer":1},{"id":386,"category":"Accident Awareness","question":"When is the chance of an accident higher on a one-way street?","options":["When suddenly changing lanes","Turning on headlights","Honking","All of the above"],"answer":0},{"id":387,"category":"Accident Awareness","question":"What equipment must a driver necessarily keep in the vehicle?","options":["Sports equipment","First aid box","Radio","Bag"],"answer":1},{"id":388,"category":"Accident Awareness","question":"What is the maximum designated speed for a scooter?","options":["30 km/h","40 km/h","50 km/h","Not specified"],"answer":1},{"id":389,"category":"Accident Awareness","question":"What happens when riding a motorcycle in a zigzag manner on the road?","options":["Increases the risk of accident","Improves skill","Reach destination faster","All of the above"],"answer":0},{"id":390,"category":"Accident Awareness","question":"Where should pedestrians walk if there’s no footpath?","options":["In the middle of the road","On the left edge of the road","On the right edge of the road","All of the above"],"answer":2},{"id":391,"category":"Traffic Signs","question":"What should you do when the green light is on at a zebra crossing?","options":["Move forward immediately","Stop the vehicle","Be ready to move the vehicle","All of the above"],"answer":0},{"id":392,"category":"Traffic Signs","question":"What should you do when the yellow light is on at a zebra crossing?","options":["Move forward immediately","Stop the vehicle","Be ready to move the vehicle","All of the above"],"answer":1},{"id":393,"category":"Traffic Signs","question":"What does a stop line indicate?","options":["Stop the vehicle completely","Slow down","Turn the vehicle","Drive fast"],"answer":0},{"id":394,"category":"Traffic Signs","question":"What should you do when the red light is on at a zebra crossing?","options":["Move forward immediately","Stop the vehicle","Be ready to move the vehicle","All of the above"],"answer":1},{"id":395,"category":"Traffic Signs","question":"What does a red light on the back of a vehicle indicate?","options":["Gear has been changed","Indicator is on","Brake is applied","Speed is increasing"],"answer":2},{"id":396,"category":"Traffic Signs","question":"What does a triangular traffic sign indicate?","options":["Informative","Cautionary","Restrictive","All of the above"],"answer":1},{"id":397,"category":"Traffic Signs","question":"What does a rectangular or square-shaped traffic sign indicate?","options":["Informative","Cautionary","Restrictive","Both B and"],"answer":0},{"id":398,"category":"Traffic Signs","question":"What does a circular traffic sign indicate?","options":["Informative","Cautionary","Restrictive","All of the above"],"answer":2},{"id":399,"category":"Traffic Signs","question":"Why are road markings done?","options":["To facilitate traffic movement","To beautify roads","To impose fines","All of the above"],"answer":0},{"id":400,"category":"Traffic Signs","question":"Which color is not used for road markings?","options":["White","Yellow","Red","Black"],"answer":2},{"id":401,"category":"Traffic Signs","question":"What color is used to mark zebra crossings?","options":["Yellow","Black","White","Both B and C"],"answer":3},{"id":402,"category":"Traffic Signs","question":"What does a continuous white line in the center of the road indicate?","options":["Cannot be crossed","Can be crossed","Both","None of the above"],"answer":0},{"id":403,"category":"Traffic Signs","question":"How many types of colored lights are there in a traffic signal?","options":["2","3","4","5"],"answer":1},{"id":404,"category":"Traffic Signs","question":"Whom are traffic signals intended for?","options":["Vehicle drivers","Pedestrians","Both A and B","None of the above"],"answer":2},{"id":405,"category":"Traffic Signs","question":"Which of the following is not a color of a traffic signal?","options":["Yellow","Red","Green","Black"],"answer":3},{"id":406,"category":"Traffic Signs","question":"What is meant by an automatic traffic signal?","options":["Signs kept on the roadside","Electric lights placed on roads","Signals given by traffic police","None of the above"],"answer":1},{"id":407,"category":"Traffic Signs","question":"Whose responsibility is it to follow traffic signs?","options":["Drivers","Pedestrians","Both A and B","None of the above"],"answer":2},{"id":408,"category":"Traffic Signs","question":"On which part of the road are lane separating markings drawn?","options":["On the right edge","On the left edge","In the middle of the road","It can be drawn anywhere"],"answer":2},{"id":409,"category":"Traffic Signs","question":"How many types of international traffic signs are there?","options":["Two","Three","Four","Not fixed"],"answer":1},{"id":410,"category":"Traffic Signs","question":"What is a traffic sign/signal?","options":["Signals given by the vehicle driver","Signals given by pedestrians","Signs/signals given or placed to obey road rules","All of the above"],"answer":2},{"id":411,"category":"Traffic Signs","question":"In which locations are traffic signs/signals placed on the road?","options":["At four-way intersections (crossroads)","At two-way junctions (forks in the road)","At turns (bends/curves)","In all of the above locations"],"answer":3},{"id":412,"category":"Traffic Signs","question":"What are lane lines and zebra crossings also called?","options":["Road markings","Traffic markings","Hotspots","All of the above"],"answer":0},{"id":413,"category":"Traffic Signs","question":"Why are traffic signs placed on roads?","options":["To inform passengers","To inform drivers","To prevent accidents","All of the above"],"answer":3},{"id":414,"category":"Traffic Signs","question":"Why are traffic lights installed at intersections?","options":["So drivers can see the road at night","To control traffic","To turn vehicles","To park vehicles"],"answer":1},{"id":415,"category":"Traffic Signs","question":"What color are the boards placed to indicate direction?","options":["Green","Red","Red","Black"],"answer":3},{"id":416,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Square shape","Rectangular shape","Parking area","Hospital"],"answer":2,"sign":"sign-416.png"},{"id":417,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["One-way road","Two-way road","Eastward","Westward"],"answer":0,"sign":"sign-417.png"},{"id":418,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Shop","Workshop","House","Parking area"],"answer":1,"sign":"sign-418.png"},{"id":419,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Religious area","Residential area","Hospital","First aid"],"answer":3,"sign":"sign-419.png"},{"id":420,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Uphill road","One-way road","Overtaking zone","Right turn"],"answer":2,"sign":"sign-420.png"},{"id":421,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Telephone","Internet","Tool","Police"],"answer":0,"sign":"sign-421.png"},{"id":422,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Telephone service","Truck service","T-junction","End of road"],"answer":3,"sign":"sign-422.png"},{"id":423,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Pedestrian path","School","Police","Damaged road"],"answer":0,"sign":"sign-423.png"},{"id":424,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Vehicle parking area","Hospital","Machine","Petrol pump"],"answer":3,"sign":"sign-424.png"},{"id":425,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Rest area","Refresh center","Accommodation","Hospital"],"answer":2,"sign":"sign-425.png"},{"id":426,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Rest area","Hospital","Residential area","Lodging area"],"answer":1,"sign":"sign-426.png"},{"id":427,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["House","Temple","Hot Tea and brevarae","School"],"answer":2,"sign":"sign-427.png"},{"id":428,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Pedestrian and cycle path","School","Children","Crowded area"],"answer":0,"sign":"sign-428.png"},{"id":429,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Bicycle repair","Bicycle path","No bicycles allowed","Cyclist"],"answer":1,"sign":"sign-429.png"},{"id":430,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["No parking","Bus stop","Bus parking","Parking area"],"answer":1,"sign":"sign-430.png"},{"id":431,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Forest area","Temple","Picnic area","School"],"answer":2,"sign":"sign-431.png"},{"id":432,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Zebra crossing","Rest area","Parking area","School"],"answer":0,"sign":"sign-432.png"},{"id":433,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Slippery area","Overtaking zone","Only when absolutely necessary","Forest area"],"answer":2,"sign":"sign-433.png"},{"id":434,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Roadside markings","Unpaved road","Road","Parking"],"answer":0,"sign":"sign-434.png"},{"id":435,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Blacktopped road","Overtaking zone","Median markings","Stop area"],"answer":2,"sign":"sign-435.png"},{"id":436,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["No entry","No parking","No overtaking","No stopping"],"answer":3,"sign":"sign-436.png"},{"id":437,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["No entry","No parking","Parking area","No public access"],"answer":1,"sign":"sign-437.png"},{"id":438,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["No entry","No right turn","Parking area","Stopping area"],"answer":0,"sign":"sign-438.png"},{"id":439,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["No parking","Overtaking zone","Parking area","No right turn"],"answer":3,"sign":"sign-439.png"},{"id":440,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["No parking","No left turn","Parking area","Right turn"],"answer":1,"sign":"sign-440.png"},{"id":441,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["No right turn","No left turn","No U-turn","Overtaking zone"],"answer":2,"sign":"sign-441.png"},{"id":442,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["No parking","Maximum speed limit","Parking area","Destination"],"answer":1,"sign":"sign-442.png"},{"id":443,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Parking","Overtaking zone","Vehicle width limit","School"],"answer":2,"sign":"sign-443.png"},{"id":444,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["No overtaking","Overtaking zone","One-way road","Two-way road"],"answer":0,"sign":"sign-444.png"},{"id":445,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["No turning","Curve","End of speed limit","No horn"],"answer":3,"sign":"sign-445.png"},{"id":446,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Stop","Stop, look and go","Parking area","Go straight only"],"answer":1,"sign":"sign-446.png"},{"id":447,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["No parking","Overtaking zone","Parking area","End of speed limit"],"answer":3,"sign":"sign-447.png"},{"id":448,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["No straight ahead","Go straight only","Stopping area","Go ahead then turn"],"answer":1,"sign":"sign-448.png"},{"id":449,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Go straight only","Go in any direction","Go ahead then turn left","End of speed"],"answer":2,"sign":"sign-449.png"},{"id":450,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Go in any direction","Turn left, right or go straight","Turn left","Turn"],"answer":0,"sign":"sign-450.png"},{"id":451,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Right Turn","Small Roundabout – Give Way To Vehicles From The Right","Turn Around","Sharp Right Curve"],"answer":1,"sign":"sign-451.png"},{"id":452,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Vehicle Weight Limit","Axle Weight Limit","Vehicle Length Limit","Vehicle Width Limit"],"answer":0,"sign":"sign-452.png"},{"id":453,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Right Turn","Straight Ahead","Left Turn","Left Curve"],"answer":2,"sign":"sign-453.png"},{"id":454,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Left Curve","Narrow Left Shoulder","Keep Left of your vehicle","Right Turn"],"answer":2,"sign":"sign-454.png"},{"id":455,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["One-Way Traffic","Two-Way Traffic","Go Straight Ahead","Proceed Ahead"],"answer":0,"sign":"sign-455.png"},{"id":456,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["One-Way Road","Stop","Stop And Give Way","Go"],"answer":2,"sign":"sign-456.png"},{"id":457,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Truck Prohibited","Vehicle Prohibited","No Parking","Overtaking Allowed"],"answer":0,"sign":"sign-457.png"},{"id":458,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Vehicle Height Limit","Vehicle Length Limit","Vehicle Width Limit","Proceed For 10 Meters Only"],"answer":1,"sign":"sign-458.png"},{"id":459,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Vehicle Width Limit","Must Be Exactly 4.4 Meters Wide","Axle Weight Limit","Vehicle Height Limit"],"answer":3,"sign":"sign-459.png"},{"id":460,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Vehicle Width Limit","Axle Weight Limit","Vehicle Height Limit","Vehicle Length Limit"],"answer":1,"sign":"sign-460.png"},{"id":461,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Bullock Cart Prohibited","Vehicle Prohibited","Vehicle Weight Limit","Entry For Carts Only"],"answer":0,"sign":"sign-461.png"},{"id":462,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Circle","Enter The Roundabout","Destination","Temporary Go Sign"],"answer":3,"sign":"sign-462.png"},{"id":463,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Y-Junction","T-Junction","Road Ends","Turn To T"],"answer":1,"sign":"sign-463.png"},{"id":464,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Rockfall Area","Roadwork Ahead","Danger","Safe Area"],"answer":2,"sign":"sign-464.png"},{"id":465,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Straight Two-Way Road Ahead","Two-Way Road","Oncoming Traffic Possible","One-Way Road"],"answer":0,"sign":"sign-465.png"},{"id":466,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Straight Two-Way Road Ahead","Oncoming Traffic Possible","Two-Way Road Ahead","One-Way Road"],"answer":2,"sign":"sign-466.png"},{"id":467,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Left Turn","Right Turn","Curve","Roundabout"],"answer":1,"sign":"sign-467.png"},{"id":468,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Right Turn","Sharp Right Turn","Left Turn","Curve"],"answer":1,"sign":"sign-468.png"},{"id":469,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Narrow Bridge","Narrow Road","One-Way Road","Two-Way Road"],"answer":0,"sign":"sign-469.png"},{"id":470,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Slippery Road","Mountain Slope","Steep Uphill","Elevated Road"],"answer":2,"sign":"sign-470.png"},{"id":471,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Dangerous Dip Road","Dangerous Raised Road","Downhill Road","Go Straight Ahead"],"answer":0,"sign":"sign-471.png"},{"id":472,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Narrow Bridge","Road Narrowing From Both Sides","Narrow Road","One-Way Road"],"answer":1,"sign":"sign-472.png"},{"id":473,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Landslide Area","Steep Uphill","Riverbank","Dangerous Cliff"],"answer":0,"sign":"sign-473.png"},{"id":474,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Road Narrowing From The Left","Overtaking Zone","Road Narrowing From The Right","Way Ahead"],"answer":2,"sign":"sign-474.png"},{"id":475,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["S-Junction","Overtaking Zone","Curve","Double Bend, First To The Left"],"answer":3,"sign":"sign-475.png"},{"id":476,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Y-Junction","T-Junction","Branch Road","Way Ahead"],"answer":0,"sign":"sign-476.png"},{"id":477,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Left Turn","Vehicles May Come From The Left","Left Curve","Right-Side Traffic"],"answer":1,"sign":"sign-477.png"},{"id":478,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Vehicles May Come From The Right","Overtaking Zone","Parking Area","Way Ahead"],"answer":0,"sign":"sign-478.png"},{"id":479,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Dirt Road","Police Post","Intersection","Roundabout"],"answer":3,"sign":"sign-479.png"},{"id":480,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Vehicle Width Limit","Height Limit Ahead","Vehicle Axle Load Limit","Vehicle Length Limit"],"answer":1,"sign":"sign-480.png"},{"id":481,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Hospital","Roads In All Directions","Branch Road Ahead Of Intersection","Main Road Ahead Of Intersection"],"answer":3,"sign":"sign-481.png"},{"id":482,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["main road ahead of intersection","branch road ahead of intersection","roads in all directions","turn left or right"],"answer":1,"sign":"sign-482.png"},{"id":483,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Steep Downhill","Steep Uphill","Accident Zone","Trucks Only"],"answer":0,"sign":"sign-483.png"},{"id":484,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["National Park","Conservation Area","Domestic Animals","Animals Prohibited"],"answer":2,"sign":"sign-484.png"},{"id":485,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Airport","Low-Flying Aircraft","Aircraft May Approach From The Front","High Speed"],"answer":1,"sign":"sign-485.png"},{"id":486,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Uphill","Downhill","Elevated Road","Pothole"],"answer":2,"sign":"sign-486.png"},{"id":487,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Left Branch Road","Turn Left","Right Branch Road","Go Straight Ahead"],"answer":2,"sign":"sign-487.png"},{"id":488,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Multiple Successive Junctions","Left Turn","Right Turn","Go Straight Ahead"],"answer":0,"sign":"sign-488.png"},{"id":489,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["End Of Speed Limit","End Of Dual Carriageway","One-Way Road","Two-Way Road"],"answer":1,"sign":"sign-489.png"},{"id":490,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Road Pole","Decorative Light","Traffic Light","Cat’s Eye"],"answer":2,"sign":"sign-490.png"},{"id":491,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Wild Animals","Dense Forest","National Park","Tiger"],"answer":0,"sign":"sign-491.png"},{"id":492,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Children","Pedestrians Ahead On The Road","Zebra Crossing","School Zone"],"answer":1,"sign":"sign-492.png"},{"id":493,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Riverbank","Steep Downhill","Steep Uphill","Vehicle Weight Measurement"],"answer":0,"sign":"sign-493.png"},{"id":494,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Riverbank","Railway","Railway Crossing Without A Gate Ahead","Dangerous Road"],"answer":2,"sign":"sign-494.png"},{"id":495,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Roadwork In Progress","Road Cleaning","Uphill Road","Downhill Road"],"answer":0,"sign":"sign-495.png"},{"id":496,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["No Entry","Checkpoint For Fines","Check Post","Weighbridge"],"answer":2,"sign":"sign-496.png"},{"id":497,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Pedestrians Ahead On The Road","Children Might Be On The Road","Zebra Crossing","Uphill Road"],"answer":1,"sign":"sign-497.png"},{"id":498,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Sharp Left Turn","Left Turn","Right Turn","Downhill Road"],"answer":0,"sign":"sign-498.png"},{"id":499,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["Domestic animals","Forests","Forests, wildlife reserves","Zoos"],"answer":2,"sign":"sign-499.png"},{"id":500,"category":"Traffic Signs","question":"What does this traffic sign indicate?","options":["T-Junction (Left And Right Turns)","Y-Junction","Sharp Turn","Sharp Left Turn"],"answer":0,"sign":"sign-500.png"}];
+
+      var CATS = [
+        { name: "Vehicle Operation",        from: 1,   to: 130, mock: 6 },
+        { name: "Vehicle Act & Rules",      from: 131, to: 220, mock: 5 },
+        { name: "Technical & Mechanical",   from: 221, to: 300, mock: 3 },
+        { name: "Environment & Pollution",  from: 301, to: 330, mock: 2 },
+        { name: "Accident Awareness",       from: 331, to: 390, mock: 3 },
+        { name: "Traffic Signs",            from: 391, to: 500, mock: 6 }
+      ];
+      var LETTERS = ["A", "B", "C", "D"];
+      var CAT_ICONS = {
+        "Vehicle Operation": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M3.5 15.5l5.7-2M20.5 15.5l-5.7-2"/></svg>',
+        "Vehicle Act & Rules": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14"/><path d="M12 6 5 7l2.5 5a3.5 3.5 0 0 1-5 0L5 7ZM12 6l7 1-2.5 5a3.5 3.5 0 0 0 5 0L19 7Z" transform="translate(0,-1) scale(0.92)"/></svg>',
+        "Technical & Mechanical": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7Z"/></svg>',
+        "Environment & Pollution": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13c0-4 3-8 8-10 4-1.6 8-1 8-1s.5 4.5-1 8.5C17.5 14 15 20 11 20Z"/><path d="M4 21c4-6 8-9 12-11"/></svg>',
+        "Accident Awareness": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg>',
+        "Traffic Signs": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M5 3h11l3 3-3 3H5z"/></svg>',
+        "All 500 Questions": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>'
+      };
+
+      function $(id) { return document.getElementById(id); }
+      function shuffle(arr) {
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+      function fmtTime(sec) {
+        sec = Math.max(0, Math.round(sec));
+        var m = Math.floor(sec / 60), s = sec % 60;
+        return m + ":" + (s < 10 ? "0" : "") + s;
+      }
+      function catOf(q) { return q.category; }
+      function questionsIn(catName) { return QUESTIONS.filter(function (q) { return q.category === catName; }); }
+
+      var VIEWS = ["home", "cats", "quiz", "result", "study"];
+      function show(view) {
+        VIEWS.forEach(function (v) { $("view-" + v).hidden = v !== view; });
+        window.scrollTo(0, 0);
+      }
+
+      /* ---------------- home: weightage table ---------------- */
+      (function buildWeight() {
+        var html = "";
+        var tq = 0, tm = 0;
+        CATS.forEach(function (c) {
+          html += "<tr><td>" + c.name + "</td><td class='num'>" + c.mock + "</td><td class='num'>" + (c.mock * 4) + "</td></tr>";
+          tq += c.mock; tm += c.mock * 4;
+        });
+        html += "<tr><td>Total</td><td class='num'>" + tq + "</td><td class='num'>" + tm + "</td></tr>";
+        $("weight-body").innerHTML = html;
+      })();
+
+      /* ---------------- category picker ---------------- */
+      (function buildCats() {
+        var html = "";
+        CATS.forEach(function (c) {
+          var n = c.to - c.from + 1;
+          html += '<button class="cat-btn" data-cat="' + c.name + '">' +
+            '<span class="cat-ic">' + (CAT_ICONS[c.name] || "") + '</span>' +
+            '<span><h4>' + c.name + '</h4><p>Booklet questions ' + c.from + '–' + c.to + '</p></span>' +
+            '<span class="count">' + n + ' Qs</span></button>';
+        });
+        html += '<button class="cat-btn all" data-cat="__all">' +
+          '<span class="cat-ic">' + CAT_ICONS["All 500 Questions"] + '</span>' +
+          '<span><h4>All 500 Questions</h4><p>Every category, shuffled together</p></span>' +
+          '<span class="count">500 Qs</span></button>';
+        $("cat-list").innerHTML = html;
+        Array.prototype.forEach.call($("cat-list").querySelectorAll(".cat-btn"), function (btn) {
+          btn.addEventListener("click", function () {
+            var cat = btn.getAttribute("data-cat");
+            if (cat === "__all") startPractice(null);
+            else startPractice(cat);
+          });
+        });
+      })();
+
+      /* ---------------- quiz engine ---------------- */
+      var session = null;
+      var timerId = null;
+
+      function makeItem(q) {
+        var order = shuffle([0, 1, 2, 3]);
+        return {
+          q: q,
+          opts: order.map(function (i) { return q.options[i]; }),
+          correctPos: order.indexOf(q.answer),
+          chosen: null,
+          locked: false
+        };
+      }
+
+      function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+
+      function startMock() {
+        var items = [];
+        CATS.forEach(function (c) {
+          var pool = shuffle(questionsIn(c.name));
+          pool.slice(0, c.mock).forEach(function (q) { items.push(makeItem(q)); });
+        });
+        session = {
+          mode: "mock",
+          label: "Mock Exam",
+          items: shuffle(items),
+          idx: 0,
+          startedAt: Date.now(),
+          timeLeft: 30 * 60,
+          finished: false
+        };
+        enterQuiz();
+        timerId = setInterval(tickTimer, 1000);
+        tickTimer();
+      }
+
+      function startPractice(catName) {
+        var pool = catName ? questionsIn(catName) : QUESTIONS.slice();
+        session = {
+          mode: "practice",
+          label: catName ? catName : "All 500 Questions",
+          items: shuffle(pool).map(makeItem),
+          idx: 0,
+          startedAt: Date.now(),
+          timeLeft: null,
+          finished: false
+        };
+        enterQuiz();
+      }
+
+      function tickTimer() {
+        if (!session || session.mode !== "mock" || session.finished) return;
+        var elapsed = Math.floor((Date.now() - session.startedAt) / 1000);
+        session.timeLeft = 30 * 60 - elapsed;
+        var el = $("qz-timer");
+        el.textContent = fmtTime(session.timeLeft);
+        el.classList.toggle("low", session.timeLeft <= 300);
+        if (session.timeLeft <= 0) finishQuiz(true);
+      }
+
+      function enterQuiz() {
+        stopTimer();
+        $("qz-timer").hidden = session.mode !== "mock";
+        $("qz-score").hidden = session.mode !== "practice";
+        $("qz-palette-toggle").hidden = session.mode !== "mock";
+        $("qz-palette").hidden = true;
+        $("qz-mode").textContent = session.mode === "mock" ? "Mock Exam" : "Practice";
+        show("quiz");
+        if (session.mode === "mock") { timerId = setInterval(tickTimer, 1000); }
+        renderQuestion();
+      }
+
+      function renderQuestion() {
+        var s = session;
+        var item = s.items[s.idx];
+        var q = item.q;
+        $("qz-cat").textContent = q.category;
+        $("qz-qnum").textContent = "Question " + (s.idx + 1) + " · Booklet Q" + q.id;
+        $("qz-qtext").textContent = q.question;
+        if (q.sign) {
+          $("qz-sign").hidden = false;
+          $("qz-sign-img").src = "assets/signs/" + q.sign;
+        } else {
+          $("qz-sign").hidden = true;
+          $("qz-sign-img").removeAttribute("src");
+        }
+        var pct = Math.round(((s.idx) / s.items.length) * 100);
+        $("qz-progress").style.width = pct + "%";
+        $("qz-progress-label").textContent = "Question " + (s.idx + 1) + " of " + s.items.length;
+        $("qz-progress-pct").textContent = pct + "%";
+
+        var optsHtml = "";
+        item.opts.forEach(function (opt, i) {
+          var cls = "opt";
+          var mark = "";
+          if (s.mode === "mock") {
+            if (item.chosen === i) cls += " selected";
+          } else if (item.locked) {
+            if (i === item.correctPos) { cls += " correct"; mark = "✓"; }
+            else if (item.chosen === i) { cls += " wrong"; mark = "✕"; }
+          } else if (item.chosen === i) {
+            cls += " selected";
+          }
+          optsHtml += '<button class="' + cls + '" data-opt="' + i + '"' + (item.locked ? " disabled" : "") + '>' +
+            '<span class="letter">' + LETTERS[i] + '</span><span>' + escapeHtml(opt) + '</span>' +
+            (mark ? '<span class="mark">' + mark + '</span>' : "") + '</button>';
+        });
+        $("qz-opts").innerHTML = optsHtml;
+        Array.prototype.forEach.call($("qz-opts").querySelectorAll(".opt"), function (btn) {
+          btn.addEventListener("click", function () { chooseOption(parseInt(btn.getAttribute("data-opt"), 10)); });
+        });
+
+        /* feedback (practice) */
+        var fb = $("qz-feedback");
+        if (s.mode === "practice" && item.locked) {
+          fb.hidden = false;
+          var right = item.chosen === item.correctPos;
+          fb.className = "feedback " + (right ? "good" : "bad");
+          fb.innerHTML = right
+            ? "<span>✓ Correct — well done.</span>"
+            : "<span>✕ Not quite.</span><span class='ans'>Correct answer: <b>" + LETTERS[item.correctPos] + ". " + escapeHtml(item.opts[item.correctPos]) + "</b></span>";
+        } else {
+          fb.hidden = true;
+          fb.innerHTML = "";
+        }
+
+        /* practice running score */
+        if (s.mode === "practice") {
+          var answered = s.items.filter(function (it) { return it.locked; }).length;
+          var correct = s.items.filter(function (it) { return it.locked && it.chosen === it.correctPos; }).length;
+          $("qz-score").textContent = "Score " + correct + " / " + answered;
+        }
+
+        /* nav buttons */
+        $("qz-confirm").innerHTML = "";
+        var isLast = s.idx === s.items.length - 1;
+        $("qz-prev").disabled = s.idx === 0;
+        if (s.mode === "mock") {
+          $("qz-next").hidden = isLast;
+          $("qz-next").disabled = false;
+          $("qz-submit").hidden = !isLast;
+        } else {
+          $("qz-submit").hidden = true;
+          $("qz-next").hidden = false;
+          if (!item.locked) { $("qz-next").textContent = "Skip →"; $("qz-next").disabled = false; }
+          else if (isLast) { $("qz-next").textContent = "See results"; $("qz-next").disabled = false; }
+          else { $("qz-next").textContent = "Next →"; $("qz-next").disabled = false; }
+        }
+        renderPalette();
+      }
+
+      function renderPalette() {
+        if (!session || session.mode !== "mock") return;
+        var html = "";
+        session.items.forEach(function (it, i) {
+          var cls = "";
+          if (it.chosen !== null) cls += " answered";
+          if (i === session.idx) cls += " current";
+          html += '<button class="' + cls.trim() + '" data-jump="' + i + '">' + (i + 1) + "</button>";
+        });
+        $("qz-palette").innerHTML = html;
+        Array.prototype.forEach.call($("qz-palette").querySelectorAll("button"), function (b) {
+          b.addEventListener("click", function () {
+            session.idx = parseInt(b.getAttribute("data-jump"), 10);
+            renderQuestion();
+          });
+        });
+      }
+
+      function chooseOption(i) {
+        var s = session;
+        var item = s.items[s.idx];
+        if (s.mode === "practice") {
+          if (item.locked) return;
+          item.chosen = i;
+          item.locked = true;
+          renderQuestion();
+        } else {
+          item.chosen = i;
+          renderQuestion();
+        }
+      }
+
+      function nextQuestion() {
+        var s = session;
+        if (s.idx < s.items.length - 1) { s.idx++; renderQuestion(); }
+        else if (s.mode === "practice") finishQuiz(false);
+      }
+
+      function requestSubmit() {
+        var s = session;
+        var unanswered = s.items.filter(function (it) { return it.chosen === null; }).length;
+        if (unanswered === 0) { finishQuiz(false); return; }
+        $("qz-confirm").innerHTML =
+          '<div class="confirm-box"><b>' + unanswered + " question" + (unanswered === 1 ? "" : "s") + " still unanswered.</b> " +
+          "Unanswered questions score 0. Submit anyway, or keep answering?" +
+          '<div class="row"><button class="btn" id="cf-keep">Keep answering</button>' +
+          '<button class="btn primary" id="cf-submit">Submit exam</button></div></div>';
+        $("cf-keep").addEventListener("click", function () { $("qz-confirm").innerHTML = ""; });
+        $("cf-submit").addEventListener("click", function () { finishQuiz(false); });
+        $("qz-confirm").scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      function finishQuiz(timeUp) {
+        var s = session;
+        if (s.finished) return;
+        s.finished = true;
+        stopTimer();
+        var usedSec = Math.floor((Date.now() - s.startedAt) / 1000);
+        if (s.mode === "mock") usedSec = Math.min(usedSec, 30 * 60);
+
+        var correct = 0, wrong = 0, skipped = 0;
+        s.items.forEach(function (it) {
+          if (it.chosen === null) skipped++;
+          else if (it.chosen === it.correctPos) correct++;
+          else wrong++;
+        });
+        var total = s.items.length;
+        var pct = Math.round((correct / total) * 100);
+
+        /* verdict + headline */
+        var verdict = $("rs-verdict");
+        if (s.mode === "mock") {
+          var marks = correct * 4;
+          var passed = marks >= 60;
+          verdict.textContent = timeUp ? (passed ? "Time up — Passed" : "Time up — Failed") : (passed ? "Passed" : "Failed");
+          verdict.className = "verdict " + (passed ? "pass" : "fail");
+          $("rs-score").textContent = marks;
+          $("rs-score-max").textContent = " / 100 marks";
+          $("rs-sub").textContent = passed
+            ? "You scored " + pct + "% — above the 60% pass mark. " + correct + " of 25 answers were correct."
+            : "You scored " + pct + "% — the pass mark is 60%. " + correct + " of 25 answers were correct. Review the questions below and try again.";
+        } else {
+          verdict.textContent = "Practice complete";
+          verdict.className = "verdict done";
+          $("rs-score").textContent = pct + "%";
+          $("rs-score-max").textContent = "";
+          $("rs-sub").textContent = "You answered " + correct + " of " + total + " correctly" +
+            (skipped ? " (" + skipped + " skipped)" : "") + " in " + s.label + ".";
+        }
+        $("rs-correct").textContent = correct;
+        $("rs-wrong").textContent = wrong + skipped;
+        $("rs-time").textContent = fmtTime(usedSec);
+
+        /* category breakdown */
+        var byCat = {};
+        s.items.forEach(function (it) {
+          var c = it.q.category;
+          if (!byCat[c]) byCat[c] = { total: 0, correct: 0 };
+          byCat[c].total++;
+          if (it.chosen === it.correctPos) byCat[c].correct++;
+        });
+        var bdHtml = "";
+        CATS.forEach(function (c) {
+          if (!byCat[c.name]) return;
+          var b = byCat[c.name];
+          var p = Math.round((b.correct / b.total) * 100);
+          bdHtml += '<div class="row"><span class="nm">' + c.name + '</span>' +
+            '<span class="bar"><i style="width:' + p + '%"></i></span>' +
+            '<span class="sc">' + b.correct + "/" + b.total + "</span></div>";
+        });
+        $("rs-breakdown").innerHTML = bdHtml;
+
+        /* review */
+        $("rs-review-title").textContent = s.mode === "mock" ? "Review every question" : (wrong + skipped > 0 ? "Review — questions you missed are first" : "Review every question");
+        var order = s.items.map(function (it, i) { return i; });
+        if (s.mode === "practice") {
+          order.sort(function (a, b) {
+            var am = s.items[a].chosen === s.items[a].correctPos ? 1 : 0;
+            var bm = s.items[b].chosen === s.items[b].correctPos ? 1 : 0;
+            return am - bm;
+          });
+        }
+        var rvHtml = "";
+        order.forEach(function (i) {
+          var it = s.items[i];
+          var q = it.q;
+          var isRight = it.chosen === it.correctPos;
+          rvHtml += '<div class="review-item"><p class="rq"><span class="qn">QUESTION ' + (i + 1) + " · BOOKLET Q" + q.id + " · " + escapeHtml(q.category.toUpperCase()) + "</span>" + escapeHtml(q.question) + "</p>";
+          if (q.sign) rvHtml += '<div class="sign-wrap"><div class="sign-tile"><img src="assets/signs/' + q.sign + '" alt="Traffic sign" loading="lazy" /></div></div>';
+          if (it.chosen === null) {
+            rvHtml += '<p class="ans-line skipped"><span class="tag">Skipped</span><span>You did not answer this question.</span></p>';
+          } else {
+            rvHtml += '<p class="ans-line yours ' + (isRight ? "right" : "wrong") + '"><span class="tag">' + (isRight ? "Correct" : "Your answer") + "</span><span>" + LETTERS[it.chosen] + ". " + escapeHtml(it.opts[it.chosen]) + "</span></p>";
+          }
+          if (!isRight) {
+            rvHtml += '<p class="ans-line correct-line"><span class="tag">Answer</span><span>' + LETTERS[it.correctPos] + ". " + escapeHtml(it.opts[it.correctPos]) + "</span></p>";
+          }
+          rvHtml += "</div>";
+        });
+        $("rs-review").innerHTML = rvHtml;
+
+        show("result");
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, function (ch) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+        });
+      }
+
+      /* ---------------- quiz wiring ---------------- */
+      $("qz-next").addEventListener("click", nextQuestion);
+      $("qz-prev").addEventListener("click", function () {
+        if (session && session.idx > 0) { session.idx--; renderQuestion(); }
+      });
+      $("qz-submit").addEventListener("click", requestSubmit);
+      $("qz-palette-toggle").addEventListener("click", function () {
+        var p = $("qz-palette");
+        p.hidden = !p.hidden;
+        $("qz-palette-toggle").textContent = p.hidden ? "Question palette" : "Hide palette";
+      });
+      $("qz-quit").addEventListener("click", function () {
+        stopTimer(); session = null; show("home");
+      });
+
+      /* ---------------- results wiring ---------------- */
+      function retry() {
+        if (!session) { show("home"); return; }
+        if (session.mode === "mock") startMock();
+        else startPractice(session.label === "All 500 Questions" ? null : session.label);
+      }
+      $("rs-retry").addEventListener("click", retry);
+      $("rs-retry-2").addEventListener("click", retry);
+      $("rs-home").addEventListener("click", function () { show("home"); });
+      $("rs-home-2").addEventListener("click", function () { show("home"); });
+
+      /* ---------------- home wiring ---------------- */
+      $("btn-mock").addEventListener("click", startMock);
+      $("btn-practice").addEventListener("click", function () { show("cats"); });
+      $("btn-study").addEventListener("click", function () { show("study"); renderStudy(); });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-nav='home']"), function (b) {
+        b.addEventListener("click", function () { show("home"); });
+      });
+
+      /* ---------------- study mode ---------------- */
+      var studyFilter = { cat: null, query: "", shown: 40 };
+      var studyFiltered = [];
+
+      (function buildChips() {
+        var html = '<button class="fchip active" data-fcat="__all">All categories</button>';
+        CATS.forEach(function (c) {
+          html += '<button class="fchip" data-fcat="' + c.name + '">' + c.name + "</button>";
+        });
+        $("study-chips").innerHTML = html;
+        Array.prototype.forEach.call($("study-chips").querySelectorAll(".fchip"), function (chip) {
+          chip.addEventListener("click", function () {
+            Array.prototype.forEach.call($("study-chips").querySelectorAll(".fchip"), function (x) { x.classList.remove("active"); });
+            chip.classList.add("active");
+            var v = chip.getAttribute("data-fcat");
+            studyFilter.cat = v === "__all" ? null : v;
+            studyFilter.shown = 40;
+            renderStudy();
+          });
+        });
+      })();
+
+      $("study-search").addEventListener("input", function () {
+        studyFilter.query = this.value.trim().toLowerCase();
+        studyFilter.shown = 40;
+        renderStudy();
+      });
+      $("study-more").addEventListener("click", function () {
+        studyFilter.shown += 40;
+        renderStudy(true);
+      });
+
+      function studyItemHtml(q) {
+        var html = '<div class="study-item"><p class="sq"><span class="qn">Q' + q.id + '<span class="catlab">' + escapeHtml(q.category) + '</span></span>' + escapeHtml(q.question) + "</p>";
+        if (q.sign) html += '<div class="sign-wrap"><div class="sign-tile"><img src="assets/signs/' + q.sign + '" alt="Traffic sign" loading="lazy" /></div></div>';
+        html += '<ul class="study-opts">';
+        q.options.forEach(function (opt, i) {
+          var isAns = i === q.answer;
+          html += '<li class="' + (isAns ? "is-answer" : "") + '"><span class="letter">' + LETTERS[i] + "</span><span>" + escapeHtml(opt) + "</span>" + (isAns ? '<span class="tick">✓</span>' : "") + "</li>";
+        });
+        html += "</ul></div>";
+        return html;
+      }
+
+      function renderStudy(keepScroll) {
+        var q = studyFilter.query;
+        studyFiltered = QUESTIONS.filter(function (item) {
+          if (studyFilter.cat && item.category !== studyFilter.cat) return false;
+          if (!q) return true;
+          if (item.question.toLowerCase().indexOf(q) !== -1) return true;
+          return item.options.some(function (o) { return o.toLowerCase().indexOf(q) !== -1; });
+        });
+        $("study-count").textContent = studyFiltered.length === QUESTIONS.length && !studyFilter.cat && !q
+          ? "Showing " + Math.min(studyFilter.shown, studyFiltered.length) + " of 500 questions"
+          : studyFiltered.length + " question" + (studyFiltered.length === 1 ? "" : "s") + " match";
+        if (studyFiltered.length === 0) {
+          $("study-list").innerHTML = '<div class="empty-note">No questions match your search. Try a different word.</div>';
+          $("study-more").hidden = true;
+          return;
+        }
+        var html = "";
+        studyFiltered.slice(0, studyFilter.shown).forEach(function (item) { html += studyItemHtml(item); });
+        $("study-list").innerHTML = html;
+        $("study-more").hidden = studyFiltered.length <= studyFilter.shown;
+        if (!keepScroll) { /* keep position while typing */ }
+      }
+    </script>
+  </body>
+</html>
