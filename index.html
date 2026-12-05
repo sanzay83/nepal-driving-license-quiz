@@ -353,6 +353,42 @@
         * { transition: none !important; }
       }
     
+      /* ---------- saved scores ---------- */
+      .mode-icon.scores { background: var(--amber-soft); color: var(--amber); }
+      .mode-icon.best { background: var(--amber-soft); color: var(--amber); }
+      .best-banner {
+        display: flex; gap: 14px; align-items: center; width: 100%; text-align: left;
+        background: var(--surface); border: 1px solid var(--amber); border-radius: var(--radius);
+        padding: 14px 16px; margin: 16px 0 2px; box-shadow: var(--shadow); color: var(--ink);
+        transition: border-color .15s ease;
+      }
+      .best-banner:hover { border-color: var(--crimson); }
+      .best-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+      .best-label { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); }
+      .best-value { font-size: 24px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+      .best-sub { font-size: 13px; color: var(--ink-2); }
+      .best-banner .go { margin-left: auto; flex: none; color: var(--ink-3); }
+      .best-banner .go svg { width: 20px; height: 20px; display: block; }
+      .score-row {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); margin-bottom: 10px; overflow: hidden;
+      }
+      .score-head {
+        display: flex; align-items: center; gap: 12px; width: 100%;
+        background: none; border: none; padding: 14px 16px; color: var(--ink); text-align: left;
+      }
+      .score-main { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+      .score-date { font-weight: 700; font-size: 15px; }
+      .score-meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+      .score-verdict { margin: 0; padding: 3px 10px; font-size: 11px; }
+      .score-marks { margin-left: auto; font-size: 21px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .score-marks small { font-size: 13px; color: var(--ink-3); font-weight: 700; }
+      .score-chev { flex: none; color: var(--ink-3); display: grid; place-items: center; }
+      .score-chev svg { width: 18px; height: 18px; transition: transform .15s ease; }
+      .score-chev.open svg { transform: rotate(180deg); }
+      .score-detail { border-top: 1px solid var(--line); padding: 4px 16px 10px; }
+      .scores-clear-row { margin-top: 18px; text-align: center; }
+
       /* ---------- language switcher ---------- */
       .langbar {
         position: sticky; top: 0; z-index: 30;
@@ -410,6 +446,18 @@
         </div>
         <p class="booklet-note" id="booklet-note"><b>Category A</b> — motorcycle, scooter &amp; moped · <b>Category K</b> — scooter &amp; moped. Questions are taken word-for-word from the Department of Transport Management booklet for FY 2082/83.</p>
 
+        <button class="best-banner" id="btn-best" hidden>
+          <span class="mode-icon best">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+          </span>
+          <span class="best-text">
+            <span class="best-label" id="best-label">Best score</span>
+            <span class="best-value" id="best-value"></span>
+            <span class="best-sub" id="best-sub"></span>
+          </span>
+          <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </button>
+
         <h2 class="section-title" id="sec-choose">Choose how to prepare</h2>
 
         <button class="mode-card" id="btn-mock">
@@ -441,6 +489,17 @@
           <span>
             <h3 id="study-title">Study &amp; Browse</h3>
             <p id="study-desc">Read through the whole booklet with every correct answer marked. Search any topic and filter by category.</p>
+          </span>
+          <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </button>
+
+        <button class="mode-card" id="btn-scores">
+          <span class="mode-icon scores">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+          </span>
+          <span>
+            <h3 id="scores-title">My Scores</h3>
+            <p id="scores-desc">Your saved mock exam results will appear here once you finish one.</p>
           </span>
           <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </button>
@@ -545,6 +604,23 @@
         <button class="btn show-more" id="study-more" hidden>Show more questions</button>
       </section>
 
+      <!-- ================= MY SCORES ================= -->
+      <section id="view-scores" hidden>
+        <button class="back-link" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span class="back-text">Back</span></button>
+        <h2 class="view-title" id="scores-view-title">My Scores</h2>
+        <p class="view-sub" id="scores-view-sub">Every mock exam you finish is saved here, on this device.</p>
+        <div class="stat-row" id="scores-stats" hidden>
+          <div class="stat"><b id="stat-best-val">–</b><span id="stat-best-lab">Best score</span></div>
+          <div class="stat"><b id="stat-att-val">–</b><span id="stat-att-lab">Attempts</span></div>
+          <div class="stat"><b id="stat-pass-val">–</b><span id="stat-pass-lab">Pass rate</span></div>
+        </div>
+        <div id="scores-list"></div>
+        <div id="scores-confirm"></div>
+        <div class="scores-clear-row">
+          <button class="btn danger-ghost" id="scores-clear" hidden>Clear history</button>
+        </div>
+      </section>
+
     </div>
 
     <script>
@@ -624,7 +700,20 @@
           match: function (n) { return n + " question" + (n === 1 ? "" : "s") + " match"; },
           noMatch: "No questions match your search. Try a different word.",
           showMore: "Show more questions",
-          signAlt: "Traffic sign"
+          signAlt: "Traffic sign",
+          myScores: "My Scores",
+          bestLabel: "Best score",
+          bestOn: function (d) { return "Achieved " + d; },
+          attempts: function (n) { return fmtNum(n) + (n === 1 ? " attempt" : " attempts"); },
+          scoresCardEmpty: "Your saved mock exam results will appear here once you finish one.",
+          scoresCardDesc: function (n, best) { return fmtNum(n) + (n === 1 ? " saved attempt" : " saved attempts") + " · Best " + fmtNum(best) + " / " + fmtNum(100); },
+          scoresSub: "Every mock exam you finish is saved here, on this device. Tap an attempt to see its category breakdown.",
+          scoresEmpty: "No mock exams yet. Take a Mock Exam and your score will be saved here.",
+          statBest: "Best score", statAttempts: "Attempts", statPassRate: "Pass rate",
+          clearHistory: "Clear history",
+          clearConfirm: "Delete all saved mock exam scores? This cannot be undone.",
+          clearYes: "Yes, clear all",
+          cancel: "Cancel"
         },
         np: {
           docTitle: "नेपाल सवारी चालक अनुमति पत्र — परीक्षा अभ्यास",
@@ -688,7 +777,20 @@
           match: function (n) { return n + " प्रश्न मिल्यो"; },
           noMatch: "तपाईंको खोजसँग कुनै प्रश्न मिलेन। अर्को शब्द प्रयास गर्नुहोस्।",
           showMore: "थप प्रश्नहरू देखाउनुहोस्",
-          signAlt: "ट्राफिक चिन्ह"
+          signAlt: "ट्राफिक चिन्ह",
+          myScores: "मेरा अंकहरू",
+          bestLabel: "उत्कृष्ट अंक",
+          bestOn: function (d) { return d + " मा प्राप्त"; },
+          attempts: function (n) { return fmtNum(n) + " प्रयास"; },
+          scoresCardEmpty: "नमुना परीक्षा पूरा गरेपछि तपाईंका सुरक्षित नतिजाहरू यहाँ देखिनेछन्।",
+          scoresCardDesc: function (n, best) { return fmtNum(n) + " सुरक्षित प्रयास · उत्कृष्ट " + fmtNum(best) + " / " + fmtNum(100); },
+          scoresSub: "तपाईंले पूरा गरेको हरेक नमुना परीक्षा यहाँ, यसै यन्त्रमा सुरक्षित हुन्छ। श्रेणी अनुसारको विवरण हेर्न कुनै प्रयासमा छुनुहोस्।",
+          scoresEmpty: "अझै कुनै नमुना परीक्षा छैन। नमुना परीक्षा दिनुहोस् — तपाईंको अंक यहाँ सुरक्षित हुनेछ।",
+          statBest: "उत्कृष्ट अंक", statAttempts: "प्रयासहरू", statPassRate: "उत्तीर्ण दर",
+          clearHistory: "इतिहास मेटाउनुहोस्",
+          clearConfirm: "सबै सुरक्षित नमुना परीक्षाका अंकहरू मेटाउने? यो फिर्ता गर्न सकिँदैन।",
+          clearYes: "हो, सबै मेटाउनुहोस्",
+          cancel: "रद्द गर्नुहोस्"
         }
       };
 
@@ -740,13 +842,141 @@
         });
       }
 
-      var VIEWS = ["home", "cats", "quiz", "result", "study"];
+      /* ---------------- saved mock exam scores (localStorage, this device only) ---------------- */
+      var SCORES_KEY = "quiz-mock-scores";
+      var DEV_DIGITS = ["०", "१", "२", "३", "४", "५", "६", "७", "८", "९"];
+      function fmtNum(n) {
+        var str = String(n);
+        if (LANG !== "np") return str;
+        return str.replace(/[0-9]/g, function (d) { return DEV_DIGITS[+d]; });
+      }
+      var MONTHS = {
+        en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+        np: ["जनवरी", "फेब्रुअरी", "मार्च", "अप्रिल", "मे", "जुन", "जुलाइ", "अगस्ट", "सेप्टेम्बर", "अक्टोबर", "नोभेम्बर", "डिसेम्बर"]
+      };
+      function fmtDate(ts) {
+        var d = new Date(ts);
+        var h = d.getHours();
+        var h12 = h % 12; if (h12 === 0) h12 = 12;
+        var min = d.getMinutes();
+        var time = h12 + ":" + (min < 10 ? "0" : "") + min + " " + (h < 12 ? "AM" : "PM");
+        return fmtNum(d.getDate() + " " + MONTHS[LANG][d.getMonth()] + " " + d.getFullYear() + ", " + time);
+      }
+      function loadScores() {
+        try {
+          var raw = window.localStorage.getItem(SCORES_KEY);
+          if (!raw) return [];
+          var arr = JSON.parse(raw);
+          if (!Array.isArray(arr)) return [];
+          return arr.filter(function (r) {
+            return r && typeof r.ts === "number" && typeof r.marks === "number" && Array.isArray(r.cats);
+          });
+        } catch (e) { return []; }
+      }
+      function bestOf(list) {
+        var best = null;
+        list.forEach(function (r) { if (!best || r.marks > best.marks) best = r; });
+        return best;
+      }
+      function saveMockScore(sess) {
+        var st = quizStats();
+        var byCat = {};
+        sess.items.forEach(function (it) {
+          var c = it.q.category;
+          if (!byCat[c]) byCat[c] = { total: 0, correct: 0 };
+          byCat[c].total++;
+          if (isRight(it)) byCat[c].correct++;
+        });
+        var cats = CATS.map(function (c) {
+          var b = byCat[c.name] || { total: 0, correct: 0 };
+          return { name: c.name, correct: b.correct, total: b.total };
+        });
+        var marks = st.correct * 4;
+        var rec = { ts: Date.now(), lang: LANG, marks: marks, passed: marks >= 60, cats: cats };
+        var list = loadScores();
+        list.push(rec);
+        if (list.length > 200) list = list.slice(list.length - 200);
+        try { window.localStorage.setItem(SCORES_KEY, JSON.stringify(list)); } catch (e) { /* storage unavailable */ }
+      }
+      function renderHomeScores() {
+        var s = t();
+        var list = loadScores();
+        var banner = $("btn-best");
+        if (!banner) return;
+        if (!list.length) {
+          banner.hidden = true;
+          $("scores-desc").textContent = s.scoresCardEmpty;
+          return;
+        }
+        var best = bestOf(list);
+        banner.hidden = false;
+        $("best-value").textContent = fmtNum(best.marks) + " / " + fmtNum(100);
+        $("best-sub").textContent = s.bestOn(fmtDate(best.ts)) + " · " + s.attempts(list.length);
+        $("scores-desc").textContent = s.scoresCardDesc(list.length, best.marks);
+      }
+      var expandedScoreTs = null;
+      function renderScores() {
+        var s = t();
+        var list = loadScores().slice().sort(function (a, b) { return b.ts - a.ts; });
+        $("scores-confirm").innerHTML = "";
+        if (!list.length) {
+          $("scores-stats").hidden = true;
+          $("scores-clear").hidden = true;
+          $("scores-list").innerHTML = '<div class="empty-note">' + escapeHtml(s.scoresEmpty) + "</div>";
+          return;
+        }
+        var best = bestOf(list);
+        var passes = list.filter(function (r) { return r.passed; }).length;
+        $("scores-stats").hidden = false;
+        $("scores-clear").hidden = false;
+        $("stat-best-lab").textContent = s.statBest;
+        $("stat-att-lab").textContent = s.statAttempts;
+        $("stat-pass-lab").textContent = s.statPassRate;
+        $("stat-best-val").textContent = fmtNum(best.marks) + " / " + fmtNum(100);
+        $("stat-att-val").textContent = fmtNum(list.length);
+        $("stat-pass-val").textContent = fmtNum(Math.round((passes / list.length) * 100)) + "%";
+        $("scores-clear").textContent = s.clearHistory;
+        var chev = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+        var html = "";
+        list.forEach(function (rec) {
+          var open = expandedScoreTs === rec.ts;
+          html += '<div class="score-row">' +
+            '<button class="score-head" data-ts="' + rec.ts + '" aria-expanded="' + (open ? "true" : "false") + '">' +
+            '<span class="score-main"><span class="score-date">' + escapeHtml(fmtDate(rec.ts)) + '</span>' +
+            '<span class="score-meta"><span class="chip">' + (rec.lang === "np" ? "नेपाली" : "English") + '</span>' +
+            '<span class="verdict ' + (rec.passed ? "pass" : "fail") + ' score-verdict">' + escapeHtml(rec.passed ? s.passed : s.failed) + '</span></span></span>' +
+            '<span class="score-marks">' + fmtNum(rec.marks) + '<small> / ' + fmtNum(100) + '</small></span>' +
+            '<span class="score-chev' + (open ? " open" : "") + '">' + chev + '</span></button>';
+          if (open) {
+            html += '<div class="score-detail cat-breakdown">';
+            (rec.cats || []).forEach(function (c) {
+              var p = c.total ? Math.round((c.correct / c.total) * 100) : 0;
+              html += '<div class="row"><span class="nm">' + escapeHtml(catDisplay(c.name)) + '</span>' +
+                '<span class="bar"><i style="width:' + p + '%"></i></span>' +
+                '<span class="sc">' + fmtNum(c.correct) + "/" + fmtNum(c.total) + "</span></div>";
+            });
+            html += "</div>";
+          }
+          html += "</div>";
+        });
+        $("scores-list").innerHTML = html;
+        Array.prototype.forEach.call($("scores-list").querySelectorAll(".score-head"), function (btn) {
+          btn.addEventListener("click", function () {
+            var ts = parseInt(btn.getAttribute("data-ts"), 10);
+            expandedScoreTs = expandedScoreTs === ts ? null : ts;
+            renderScores();
+          });
+        });
+      }
+
+      var VIEWS = ["home", "cats", "quiz", "result", "study", "scores"];
       function currentView() {
         for (var i = 0; i < VIEWS.length; i++) if (!$("view-" + VIEWS[i]).hidden) return VIEWS[i];
         return "home";
       }
       function show(view) {
         VIEWS.forEach(function (v) { $("view-" + v).hidden = v !== view; });
+        if (view === "home") renderHomeScores();
         window.scrollTo(0, 0);
       }
 
@@ -858,6 +1088,11 @@
         $("study-view-sub").textContent = s.studyViewSub;
         $("study-search").placeholder = s.searchPh;
         $("study-more").textContent = s.showMore;
+        $("scores-title").textContent = s.myScores;
+        $("scores-view-title").textContent = s.myScores;
+        $("scores-view-sub").textContent = s.scoresSub;
+        $("best-label").textContent = s.bestLabel;
+        renderHomeScores();
         buildWeight();
         buildCats();
         buildChips();
@@ -865,6 +1100,7 @@
         if (view === "quiz" && session) renderQuestion(true);
         else if (view === "result" && session && session.finished) renderResults();
         else if (view === "study") renderStudy(true);
+        else if (view === "scores") renderScores();
       }
 
       function setLang(l) {
@@ -1097,6 +1333,7 @@
         var usedSec = Math.floor((Date.now() - sess.startedAt) / 1000);
         if (sess.mode === "mock") usedSec = Math.min(usedSec, 30 * 60);
         sess.usedSec = usedSec;
+        if (sess.mode === "mock") saveMockScore(sess);
         renderResults();
         show("result");
       }
@@ -1208,6 +1445,23 @@
       $("btn-mock").addEventListener("click", startMock);
       $("btn-practice").addEventListener("click", function () { show("cats"); });
       $("btn-study").addEventListener("click", function () { show("study"); renderStudy(); });
+      $("btn-scores").addEventListener("click", function () { renderScores(); show("scores"); });
+      $("btn-best").addEventListener("click", function () { renderScores(); show("scores"); });
+      $("scores-clear").addEventListener("click", function () {
+        var s = t();
+        $("scores-confirm").innerHTML =
+          '<div class="confirm-box">' + escapeHtml(s.clearConfirm) +
+          '<div class="row"><button class="btn" id="sc-cancel">' + escapeHtml(s.cancel) + '</button>' +
+          '<button class="btn primary" id="sc-yes">' + escapeHtml(s.clearYes) + '</button></div></div>';
+        $("sc-cancel").addEventListener("click", function () { $("scores-confirm").innerHTML = ""; });
+        $("sc-yes").addEventListener("click", function () {
+          try { window.localStorage.removeItem(SCORES_KEY); } catch (e) { /* ignore */ }
+          expandedScoreTs = null;
+          renderScores();
+          renderHomeScores();
+        });
+        $("scores-confirm").scrollIntoView({ behavior: "smooth", block: "center" });
+      });
       Array.prototype.forEach.call(document.querySelectorAll("[data-nav='home']"), function (b) {
         b.addEventListener("click", function () { show("home"); });
       });
