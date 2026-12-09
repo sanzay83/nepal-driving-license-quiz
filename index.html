@@ -1117,7 +1117,8 @@
       var timerId = null;
 
       function makeItem(q) {
-        return { q: q, order: shuffle([0, 1, 2, 3]), chosen: null, locked: false };
+        /* Choices stay in the booklet's printed order (A, B, C, D) — never shuffled. */
+        return { q: q, order: [0, 1, 2, 3], chosen: null, locked: false };
       }
       function dispOpts(item) {
         var opts = qOptions(item.q);
